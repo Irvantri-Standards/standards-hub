@@ -1,0 +1,566 @@
+{
+ "answers": {
+  "array-framework": {
+   "inventory: inside a sibling checkout": {
+    "same as": "inventory: top level"
+   },
+   "inventory: nested directory": {
+    "same as": "inventory: top level"
+   },
+   "inventory: outside any repository": {
+    "same as": "inventory: top level"
+   },
+   "inventory: top level": {
+    "exit": 0,
+    "findings": [
+     {"bytes": 60000, "lines": 1, "path": "02_Assets/AST-D01-02_Design-Tokens.css", "role": "source", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "05_Records/REC-A01-001_Example.md", "role": "text", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "05_Records/Records-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "07_Documentation/Library-Revision-History.md", "role": "text", "severity": "review"},
+     {"bytes": 302, "lines": 151, "path": "AGENTS.md", "role": "agent instructions", "severity": "review"},
+     {"bytes": 1002, "lines": 501, "path": "ARCHITECTURE.md", "role": "architecture or design", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "Library-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 502, "lines": 251, "path": "README.md", "role": "README", "severity": "review"},
+     {"bytes": 2002, "lines": 1001, "path": "SAF-CORE.md", "role": "master specification", "severity": "review"},
+     {"bytes": 100, "path": "bun.lock", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "bytes/060000.txt", "role": "text", "severity": "review"},
+     {"bytes": 100000, "lines": 1, "path": "bytes/100000.txt", "role": "text", "severity": "review"},
+     {"bytes": 100001, "lines": 1, "path": "bytes/100001.txt", "role": "text", "severity": "critical"},
+     {"bytes": 60000, "lines": 1, "path": "check-report/report.md", "role": "text", "severity": "review"},
+     {"bytes": 60000, "path": "dist/app.js", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "diverged/on-main.txt", "role": "text", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "docs/Topic-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "docs/audits/framework/pilot1-finalized/report.md", "role": "text", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "docs/audits/framework/pilot2/plan-draft.md", "role": "text", "severity": "review"},
+     {"bytes": 100001, "lines": 1, "path": "history/grows.txt", "role": "text", "severity": "critical"},
+     {"bytes": 4500, "lines": 450, "path": "history/same-role-renamed.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 801, "lines": 401, "path": "lines/400-and-unterminated.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "lines/401.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "lines/few-lines-many-bytes.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 101053, "lines": 402, "path": "lines/many-lines-critical-bytes.tsx", "role": "UI component", "severity": "critical"},
+     {"bytes": 60000, "path": "package-lock.json", "role": "generated", "severity": "generated"},
+     {"bytes": 802, "lines": 401, "path": "src/components/Panel.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 1002, "lines": 501, "path": "src/module.py", "role": "source", "severity": "review"},
+     {"bytes": 1602, "lines": 801, "path": "src/tests/helper.py", "role": "test", "severity": "review"}
+    ],
+    "traceback": false
+   },
+   "inventory: uncommitted changes": {
+    "exit": 0,
+    "findings": [
+     {"bytes": 60000, "lines": 1, "path": "02_Assets/AST-D01-02_Design-Tokens.css", "role": "source", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "05_Records/REC-A01-001_Example.md", "role": "text", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "05_Records/Records-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "07_Documentation/Library-Revision-History.md", "role": "text", "severity": "review"},
+     {"bytes": 302, "lines": 151, "path": "AGENTS.md", "role": "agent instructions", "severity": "review"},
+     {"bytes": 1002, "lines": 501, "path": "ARCHITECTURE.md", "role": "architecture or design", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "Library-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 502, "lines": 251, "path": "README.md", "role": "README", "severity": "review"},
+     {"bytes": 2002, "lines": 1001, "path": "SAF-CORE.md", "role": "master specification", "severity": "review"},
+     {"bytes": 100, "path": "bun.lock", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "bytes/060000.txt", "role": "text", "severity": "review"},
+     {"bytes": 100000, "lines": 1, "path": "bytes/100000.txt", "role": "text", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "check-report/report.md", "role": "text", "severity": "review"},
+     {"bytes": 60000, "path": "dist/app.js", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "diverged/on-main.txt", "role": "text", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "docs/Topic-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "docs/audits/framework/pilot1-finalized/report.md", "role": "text", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "docs/audits/framework/pilot2/plan-draft.md", "role": "text", "severity": "review"},
+     {"bytes": 100001, "lines": 1, "path": "history/grows.txt", "role": "text", "severity": "critical"},
+     {"bytes": 4500, "lines": 450, "path": "history/same-role-renamed.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 801, "lines": 401, "path": "lines/400-and-unterminated.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "lines/401.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "lines/few-lines-many-bytes.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 101053, "lines": 402, "path": "lines/many-lines-critical-bytes.tsx", "role": "UI component", "severity": "critical"},
+     {"bytes": 60000, "path": "package-lock.json", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "seed.md", "role": "text", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "src/components/Panel.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 1002, "lines": 501, "path": "src/module.py", "role": "source", "severity": "review"},
+     {"bytes": 1602, "lines": 801, "path": "src/tests/helper.py", "role": "test", "severity": "review"}
+    ],
+    "traceback": false
+   },
+   "policy: missing": {
+    "exit": 1,
+    "findings": null,
+    "traceback": true
+   },
+   "policy: no keys": {
+    "same as": "policy: missing"
+   },
+   "policy: not JSON": {
+    "same as": "policy: missing"
+   },
+   "range: diverged branches use the merge base": {
+    "exit": 0,
+    "findings": [
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "diverged/on-side.txt", "previous_severity": null, "role": "text", "severity": "review"}
+    ],
+    "traceback": false
+   },
+   "range: every change": {
+    "exit": 0,
+    "findings": [
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "02_Assets/AST-D01-02_Design-Tokens.css", "previous_severity": null, "role": "source", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "05_Records/REC-A01-001_Example.md", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "05_Records/Records-Index.md", "previous_severity": null, "role": "register", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "07_Documentation/Library-Revision-History.md", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 302, "bytes": 302, "line_delta": 151, "lines": 151, "old_path": null, "path": "AGENTS.md", "previous_severity": null, "role": "agent instructions", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "ARCHITECTURE.md", "previous_severity": null, "role": "architecture or design", "severity": "review"},
+     {"action": "Review readability during normal review", "byte_delta": 602, "bytes": 602, "line_delta": 301, "lines": 301, "old_path": null, "path": "DESIGN.md", "previous_severity": null, "role": "architecture or design", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "Library-Index.md", "previous_severity": null, "role": "register", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 502, "bytes": 502, "line_delta": 251, "lines": 251, "old_path": null, "path": "README.md", "previous_severity": null, "role": "README", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 2002, "bytes": 2002, "line_delta": 1001, "lines": 1001, "old_path": null, "path": "SAF-CORE.md", "previous_severity": null, "role": "master specification", "severity": "review"},
+     {"action": "Review generated size separately", "byte_delta": 100, "bytes": 100, "old_path": null, "path": "bun.lock", "previous_severity": null, "role": "generated", "severity": "generated"},
+     {"action": "Review readability during normal review", "byte_delta": 30000, "bytes": 30000, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/030000.txt", "previous_severity": null, "role": "text", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 59999, "bytes": 59999, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/059999.txt", "previous_severity": null, "role": "text", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/060000.txt", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 100000, "bytes": 100000, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/100000.txt", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Record rationale, owner and follow-up", "byte_delta": 100001, "bytes": 100001, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/100001.txt", "previous_severity": null, "role": "text", "severity": "critical"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "check-report/report.md", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Review generated size separately", "byte_delta": 60000, "bytes": 60000, "old_path": null, "path": "dist/app.js", "previous_severity": null, "role": "generated", "severity": "generated"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "docs/Topic-Index.md", "previous_severity": null, "role": "register", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "docs/audits/framework/pilot1-finalized/report.md", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "docs/audits/framework/pilot2/plan-draft.md", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Retire resolved excess", "byte_delta": -60000, "bytes": 0, "line_delta": -1, "lines": 0, "old_path": "history/becomes-symlink.txt", "path": "history/becomes-symlink.txt", "previous_severity": "review", "role": "text", "severity": "normal"},
+     {"action": "Retire resolved excess", "byte_delta": -100001, "bytes": 0, "line_delta": -1, "lines": 0, "old_path": "history/deleted-critical.txt", "path": "history/deleted-critical.txt", "previous_severity": "critical", "role": "text", "severity": "normal"},
+     {"action": "Retire resolved excess", "byte_delta": -60000, "bytes": 0, "line_delta": -1, "lines": 0, "old_path": "history/deleted-review.txt", "path": "history/deleted-review.txt", "previous_severity": "review", "role": "text", "severity": "normal"},
+     {"action": "Record rationale, owner and follow-up", "byte_delta": 40001, "bytes": 100001, "line_delta": 0, "lines": 1, "old_path": "history/grows.txt", "path": "history/grows.txt", "previous_severity": "review", "role": "text", "severity": "critical"},
+     {"action": "Retire resolved excess", "byte_delta": 0, "bytes": 4950, "line_delta": 0, "lines": 450, "old_path": "history/other-role.tsx", "path": "history/other-role.test.tsx", "previous_severity": "review", "role": "test", "severity": "normal"},
+     {"action": "Review organization and size", "byte_delta": 0, "bytes": 4500, "line_delta": 0, "lines": 450, "old_path": "history/same-role.tsx", "path": "history/same-role-renamed.tsx", "previous_severity": "review", "role": "UI component", "severity": "review"},
+     {"action": "Retire resolved excess", "byte_delta": -60000, "bytes": 0, "line_delta": -1, "lines": 0, "old_path": "history/shrinks-to-empty.txt", "path": "history/shrinks-to-empty.txt", "previous_severity": "review", "role": "text", "severity": "normal"},
+     {"action": "Retire resolved excess", "byte_delta": -59900, "bytes": 100, "line_delta": 0, "lines": 1, "old_path": "history/shrinks-to-normal.txt", "path": "history/shrinks-to-normal.txt", "previous_severity": "review", "role": "text", "severity": "normal"},
+     {"action": "Retire resolved excess", "byte_delta": -30000, "bytes": 30000, "line_delta": 0, "lines": 1, "old_path": "history/shrinks-to-warning.txt", "path": "history/shrinks-to-warning.txt", "previous_severity": "review", "role": "text", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 501, "bytes": 501, "line_delta": 251, "lines": 251, "old_path": null, "path": "lines/250-and-unterminated.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 502, "bytes": 502, "line_delta": 251, "lines": 251, "old_path": null, "path": "lines/251.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 801, "bytes": 801, "line_delta": 401, "lines": 401, "old_path": null, "path": "lines/400-and-unterminated.tsx", "previous_severity": null, "role": "UI component", "severity": "review"},
+     {"action": "Review readability during normal review", "byte_delta": 800, "bytes": 800, "line_delta": 400, "lines": 400, "old_path": null, "path": "lines/400.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "lines/401.tsx", "previous_severity": null, "role": "UI component", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "lines/few-lines-many-bytes.tsx", "previous_severity": null, "role": "UI component", "severity": "review"},
+     {"action": "Record rationale, owner and follow-up", "byte_delta": 101053, "bytes": 101053, "line_delta": 402, "lines": 402, "old_path": null, "path": "lines/many-lines-critical-bytes.tsx", "previous_severity": null, "role": "UI component", "severity": "critical"},
+     {"action": "Review generated size separately", "byte_delta": 60000, "bytes": 60000, "old_path": null, "path": "package-lock.json", "previous_severity": null, "role": "generated", "severity": "generated"},
+     {"action": "Review readability during normal review", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "scripts/example.test.mjs", "previous_severity": null, "role": "test", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "src/components/Panel.tsx", "previous_severity": null, "role": "UI component", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "src/module.py", "previous_severity": null, "role": "source", "severity": "review"},
+     {"action": "Review readability during normal review", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "src/module.spec.ts", "previous_severity": null, "role": "test", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "src/test_module.py", "previous_severity": null, "role": "test", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 1602, "bytes": 1602, "line_delta": 801, "lines": 801, "old_path": null, "path": "src/tests/helper.py", "previous_severity": null, "role": "test", "severity": "review"},
+     {"action": "Review readability during normal review", "byte_delta": 30000, "bytes": 30000, "line_delta": 1, "lines": 1, "old_path": null, "path": "text/café with space.txt", "previous_severity": null, "role": "text", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 1004, "bytes": 1004, "line_delta": 251, "lines": 251, "old_path": null, "path": "text/crlf.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 753, "bytes": 753, "line_delta": 251, "lines": 251, "old_path": null, "path": "text/lf.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 30000, "bytes": 30000, "line_delta": 1, "lines": 1, "old_path": null, "path": "text/multibyte.txt", "previous_severity": null, "role": "text", "severity": "warning"}
+    ],
+    "traceback": false
+   },
+   "range: from a nested directory": {
+    "same as": "range: every change"
+   },
+   "range: head defaults to HEAD": {
+    "exit": 0,
+    "findings": [
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "diverged/on-main.txt", "previous_severity": null, "role": "text", "severity": "review"}
+    ],
+    "traceback": false
+   },
+   "range: no changes": {
+    "exit": 0,
+    "findings": [],
+    "traceback": false
+   },
+   "range: no merge base": {
+    "same as": "range: unknown base"
+   },
+   "range: unknown base": {
+    "exit": 2,
+    "findings": null,
+    "traceback": false
+   },
+   "range: unknown head": {
+    "same as": "range: unknown base"
+   },
+   "runtime: git missing": {
+    "same as": "range: unknown base"
+   }
+  },
+  "design": {
+   "inventory: inside a sibling checkout": {
+    "same as": "inventory: top level"
+   },
+   "inventory: nested directory": {
+    "same as": "inventory: top level"
+   },
+   "inventory: outside any repository": {
+    "same as": "inventory: top level"
+   },
+   "inventory: top level": {
+    "exit": 0,
+    "findings": [
+     {"bytes": 1202, "lines": 601, "path": "01_Standards/A01_Example.md", "role": "normative standard", "severity": "review"},
+     {"bytes": 60000, "path": "02_Assets/AST-D01-02_Design-Tokens.css", "role": "generated", "severity": "generated"},
+     {"bytes": 802, "lines": 401, "path": "05_Records/Records-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "06_Dependencies/Dependencies-Manifest.md", "role": "register", "severity": "review"},
+     {"bytes": 302, "lines": 151, "path": "AGENTS.md", "role": "agent instructions", "severity": "review"},
+     {"bytes": 1002, "lines": 501, "path": "ARCHITECTURE.md", "role": "architecture or design", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "Library-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 502, "lines": 251, "path": "README.md", "role": "README", "severity": "review"},
+     {"bytes": 100, "path": "bun.lock", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "bytes/060000.txt", "role": "text", "severity": "review"},
+     {"bytes": 100000, "lines": 1, "path": "bytes/100000.txt", "role": "text", "severity": "review"},
+     {"bytes": 100001, "lines": 1, "path": "bytes/100001.txt", "role": "text", "severity": "critical"},
+     {"bytes": 60000, "path": "check-report/report.md", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "path": "dist/app.js", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "diverged/on-main.txt", "role": "text", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "docs/Topic-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "docs/audits/framework/pilot1-finalized/report.md", "role": "text", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "docs/audits/framework/pilot2/plan-draft.md", "role": "text", "severity": "review"},
+     {"bytes": 100001, "lines": 1, "path": "history/grows.txt", "role": "text", "severity": "critical"},
+     {"bytes": 4500, "lines": 450, "path": "history/same-role-renamed.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 801, "lines": 401, "path": "lines/400-and-unterminated.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "lines/401.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "lines/few-lines-many-bytes.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 101053, "lines": 402, "path": "lines/many-lines-critical-bytes.tsx", "role": "UI component", "severity": "critical"},
+     {"bytes": 60000, "path": "package-lock.json", "role": "generated", "severity": "generated"},
+     {"bytes": 802, "lines": 401, "path": "src/components/Panel.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 1002, "lines": 501, "path": "src/module.py", "role": "source", "severity": "review"},
+     {"bytes": 1602, "lines": 801, "path": "src/tests/helper.py", "role": "test", "severity": "review"}
+    ],
+    "traceback": false
+   },
+   "inventory: uncommitted changes": {
+    "exit": 0,
+    "findings": [
+     {"bytes": 1202, "lines": 601, "path": "01_Standards/A01_Example.md", "role": "normative standard", "severity": "review"},
+     {"bytes": 60000, "path": "02_Assets/AST-D01-02_Design-Tokens.css", "role": "generated", "severity": "generated"},
+     {"bytes": 802, "lines": 401, "path": "05_Records/Records-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "06_Dependencies/Dependencies-Manifest.md", "role": "register", "severity": "review"},
+     {"bytes": 302, "lines": 151, "path": "AGENTS.md", "role": "agent instructions", "severity": "review"},
+     {"bytes": 1002, "lines": 501, "path": "ARCHITECTURE.md", "role": "architecture or design", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "Library-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 502, "lines": 251, "path": "README.md", "role": "README", "severity": "review"},
+     {"bytes": 100, "path": "bun.lock", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "bytes/060000.txt", "role": "text", "severity": "review"},
+     {"bytes": 100000, "lines": 1, "path": "bytes/100000.txt", "role": "text", "severity": "review"},
+     {"bytes": 60000, "path": "check-report/report.md", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "path": "dist/app.js", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "diverged/on-main.txt", "role": "text", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "docs/Topic-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "docs/audits/framework/pilot1-finalized/report.md", "role": "text", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "docs/audits/framework/pilot2/plan-draft.md", "role": "text", "severity": "review"},
+     {"bytes": 100001, "lines": 1, "path": "history/grows.txt", "role": "text", "severity": "critical"},
+     {"bytes": 4500, "lines": 450, "path": "history/same-role-renamed.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 801, "lines": 401, "path": "lines/400-and-unterminated.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "lines/401.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "lines/few-lines-many-bytes.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 101053, "lines": 402, "path": "lines/many-lines-critical-bytes.tsx", "role": "UI component", "severity": "critical"},
+     {"bytes": 60000, "path": "package-lock.json", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "seed.md", "role": "text", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "src/components/Panel.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 1002, "lines": 501, "path": "src/module.py", "role": "source", "severity": "review"},
+     {"bytes": 1602, "lines": 801, "path": "src/tests/helper.py", "role": "test", "severity": "review"}
+    ],
+    "traceback": false
+   },
+   "policy: missing": {
+    "exit": 1,
+    "findings": null,
+    "traceback": true
+   },
+   "policy: no keys": {
+    "same as": "policy: missing"
+   },
+   "policy: not JSON": {
+    "same as": "policy: missing"
+   },
+   "range: diverged branches use the merge base": {
+    "exit": 0,
+    "findings": [
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "diverged/on-side.txt", "previous_severity": null, "role": "text", "severity": "review"}
+    ],
+    "traceback": false
+   },
+   "range: every change": {
+    "exit": 0,
+    "findings": [
+     {"action": "Review organization and size", "byte_delta": 1202, "bytes": 1202, "line_delta": 601, "lines": 601, "old_path": null, "path": "01_Standards/A01_Example.md", "previous_severity": null, "role": "normative standard", "severity": "review"},
+     {"action": "Review generated size separately", "byte_delta": 60000, "bytes": 60000, "old_path": null, "path": "02_Assets/AST-D01-02_Design-Tokens.css", "previous_severity": null, "role": "generated", "severity": "generated"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "05_Records/Records-Index.md", "previous_severity": null, "role": "register", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "06_Dependencies/Dependencies-Manifest.md", "previous_severity": null, "role": "register", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 302, "bytes": 302, "line_delta": 151, "lines": 151, "old_path": null, "path": "AGENTS.md", "previous_severity": null, "role": "agent instructions", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "ARCHITECTURE.md", "previous_severity": null, "role": "architecture or design", "severity": "review"},
+     {"action": "Review readability during normal review", "byte_delta": 602, "bytes": 602, "line_delta": 301, "lines": 301, "old_path": null, "path": "DESIGN.md", "previous_severity": null, "role": "architecture or design", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "Library-Index.md", "previous_severity": null, "role": "register", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 502, "bytes": 502, "line_delta": 251, "lines": 251, "old_path": null, "path": "README.md", "previous_severity": null, "role": "README", "severity": "review"},
+     {"action": "Review generated size separately", "byte_delta": 100, "bytes": 100, "old_path": null, "path": "bun.lock", "previous_severity": null, "role": "generated", "severity": "generated"},
+     {"action": "Review readability during normal review", "byte_delta": 30000, "bytes": 30000, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/030000.txt", "previous_severity": null, "role": "text", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 59999, "bytes": 59999, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/059999.txt", "previous_severity": null, "role": "text", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/060000.txt", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 100000, "bytes": 100000, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/100000.txt", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Record rationale, owner and follow-up", "byte_delta": 100001, "bytes": 100001, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/100001.txt", "previous_severity": null, "role": "text", "severity": "critical"},
+     {"action": "Review generated size separately", "byte_delta": 60000, "bytes": 60000, "old_path": null, "path": "check-report/report.md", "previous_severity": null, "role": "generated", "severity": "generated"},
+     {"action": "Review generated size separately", "byte_delta": 60000, "bytes": 60000, "old_path": null, "path": "dist/app.js", "previous_severity": null, "role": "generated", "severity": "generated"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "docs/Topic-Index.md", "previous_severity": null, "role": "register", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "docs/audits/framework/pilot1-finalized/report.md", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "docs/audits/framework/pilot2/plan-draft.md", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Retire resolved excess", "byte_delta": -60000, "bytes": 0, "line_delta": -1, "lines": 0, "old_path": "history/becomes-symlink.txt", "path": "history/becomes-symlink.txt", "previous_severity": "review", "role": "text", "severity": "normal"},
+     {"action": "Retire resolved excess", "byte_delta": -100001, "bytes": 0, "line_delta": -1, "lines": 0, "old_path": "history/deleted-critical.txt", "path": "history/deleted-critical.txt", "previous_severity": "critical", "role": "text", "severity": "normal"},
+     {"action": "Retire resolved excess", "byte_delta": -60000, "bytes": 0, "line_delta": -1, "lines": 0, "old_path": "history/deleted-review.txt", "path": "history/deleted-review.txt", "previous_severity": "review", "role": "text", "severity": "normal"},
+     {"action": "Record rationale, owner and follow-up", "byte_delta": 40001, "bytes": 100001, "line_delta": 0, "lines": 1, "old_path": "history/grows.txt", "path": "history/grows.txt", "previous_severity": "review", "role": "text", "severity": "critical"},
+     {"action": "Retire resolved excess", "byte_delta": 0, "bytes": 4950, "line_delta": 0, "lines": 450, "old_path": "history/other-role.tsx", "path": "history/other-role.test.tsx", "previous_severity": "review", "role": "test", "severity": "normal"},
+     {"action": "Review organization and size", "byte_delta": 0, "bytes": 4500, "line_delta": 0, "lines": 450, "old_path": "history/same-role.tsx", "path": "history/same-role-renamed.tsx", "previous_severity": "review", "role": "UI component", "severity": "review"},
+     {"action": "Retire resolved excess", "byte_delta": -60000, "bytes": 0, "line_delta": -1, "lines": 0, "old_path": "history/shrinks-to-empty.txt", "path": "history/shrinks-to-empty.txt", "previous_severity": "review", "role": "text", "severity": "normal"},
+     {"action": "Retire resolved excess", "byte_delta": -59900, "bytes": 100, "line_delta": 0, "lines": 1, "old_path": "history/shrinks-to-normal.txt", "path": "history/shrinks-to-normal.txt", "previous_severity": "review", "role": "text", "severity": "normal"},
+     {"action": "Retire resolved excess", "byte_delta": -30000, "bytes": 30000, "line_delta": 0, "lines": 1, "old_path": "history/shrinks-to-warning.txt", "path": "history/shrinks-to-warning.txt", "previous_severity": "review", "role": "text", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 501, "bytes": 501, "line_delta": 251, "lines": 251, "old_path": null, "path": "lines/250-and-unterminated.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 502, "bytes": 502, "line_delta": 251, "lines": 251, "old_path": null, "path": "lines/251.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 801, "bytes": 801, "line_delta": 401, "lines": 401, "old_path": null, "path": "lines/400-and-unterminated.tsx", "previous_severity": null, "role": "UI component", "severity": "review"},
+     {"action": "Review readability during normal review", "byte_delta": 800, "bytes": 800, "line_delta": 400, "lines": 400, "old_path": null, "path": "lines/400.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "lines/401.tsx", "previous_severity": null, "role": "UI component", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "lines/few-lines-many-bytes.tsx", "previous_severity": null, "role": "UI component", "severity": "review"},
+     {"action": "Record rationale, owner and follow-up", "byte_delta": 101053, "bytes": 101053, "line_delta": 402, "lines": 402, "old_path": null, "path": "lines/many-lines-critical-bytes.tsx", "previous_severity": null, "role": "UI component", "severity": "critical"},
+     {"action": "Review generated size separately", "byte_delta": 60000, "bytes": 60000, "old_path": null, "path": "package-lock.json", "previous_severity": null, "role": "generated", "severity": "generated"},
+     {"action": "Review readability during normal review", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "scripts/example.test.mjs", "previous_severity": null, "role": "test", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "src/components/Panel.tsx", "previous_severity": null, "role": "UI component", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "src/module.py", "previous_severity": null, "role": "source", "severity": "review"},
+     {"action": "Review readability during normal review", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "src/module.spec.ts", "previous_severity": null, "role": "test", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "src/test_module.py", "previous_severity": null, "role": "test", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 1602, "bytes": 1602, "line_delta": 801, "lines": 801, "old_path": null, "path": "src/tests/helper.py", "previous_severity": null, "role": "test", "severity": "review"},
+     {"action": "Review readability during normal review", "byte_delta": 30000, "bytes": 30000, "line_delta": 1, "lines": 1, "old_path": null, "path": "text/café with space.txt", "previous_severity": null, "role": "text", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 1004, "bytes": 1004, "line_delta": 251, "lines": 251, "old_path": null, "path": "text/crlf.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 753, "bytes": 753, "line_delta": 251, "lines": 251, "old_path": null, "path": "text/lf.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 30000, "bytes": 30000, "line_delta": 1, "lines": 1, "old_path": null, "path": "text/multibyte.txt", "previous_severity": null, "role": "text", "severity": "warning"}
+    ],
+    "traceback": false
+   },
+   "range: from a nested directory": {
+    "same as": "range: every change"
+   },
+   "range: head defaults to HEAD": {
+    "exit": 0,
+    "findings": [
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "diverged/on-main.txt", "previous_severity": null, "role": "text", "severity": "review"}
+    ],
+    "traceback": false
+   },
+   "range: no changes": {
+    "exit": 0,
+    "findings": [],
+    "traceback": false
+   },
+   "range: no merge base": {
+    "same as": "range: unknown base"
+   },
+   "range: unknown base": {
+    "exit": 2,
+    "findings": null,
+    "traceback": false
+   },
+   "range: unknown head": {
+    "same as": "range: unknown base"
+   },
+   "runtime: git missing": {
+    "same as": "range: unknown base"
+   }
+  },
+  "pageworks": {
+   "inventory: inside a sibling checkout": {
+    "exit": 0,
+    "findings": [
+     {"bytes": 60000, "lines": 1, "path": "sibling.txt", "role": "text", "severity": "review"}
+    ],
+    "traceback": false
+   },
+   "inventory: nested directory": {
+    "same as": "inventory: top level"
+   },
+   "inventory: outside any repository": {
+    "same as": "range: unknown base"
+   },
+   "inventory: top level": {
+    "exit": 0,
+    "findings": [
+     {"bytes": 60000, "lines": 1, "path": "02_Assets/AST-D01-02_Design-Tokens.css", "role": "source", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "05_Records/REC-A01-001_Example.md", "role": "text", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "05_Records/Records-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "07_Documentation/Library-Revision-History.md", "role": "text", "severity": "review"},
+     {"bytes": 302, "lines": 151, "path": "AGENTS.md", "role": "agent instructions", "severity": "review"},
+     {"bytes": 1002, "lines": 501, "path": "ARCHITECTURE.md", "role": "architecture or design", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "Library-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 502, "lines": 251, "path": "README.md", "role": "README", "severity": "review"},
+     {"bytes": 100, "path": "bun.lock", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "bytes/060000.txt", "role": "text", "severity": "review"},
+     {"bytes": 100000, "lines": 1, "path": "bytes/100000.txt", "role": "text", "severity": "review"},
+     {"bytes": 100001, "lines": 1, "path": "bytes/100001.txt", "role": "text", "severity": "critical"},
+     {"bytes": 60000, "lines": 1, "path": "check-report/report.md", "role": "text", "severity": "review"},
+     {"bytes": 60000, "path": "dist/app.js", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "diverged/on-main.txt", "role": "text", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "docs/Topic-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 60000, "path": "docs/audits/framework/pilot2/plan-draft.md", "role": "generated", "severity": "generated"},
+     {"bytes": 100001, "lines": 1, "path": "history/grows.txt", "role": "text", "severity": "critical"},
+     {"bytes": 4500, "lines": 450, "path": "history/same-role-renamed.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 801, "lines": 401, "path": "lines/400-and-unterminated.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "lines/401.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "lines/few-lines-many-bytes.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 101053, "lines": 402, "path": "lines/many-lines-critical-bytes.tsx", "role": "UI component", "severity": "critical"},
+     {"bytes": 60000, "path": "package-lock.json", "role": "generated", "severity": "generated"},
+     {"bytes": 802, "lines": 401, "path": "src/components/Panel.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 1002, "lines": 501, "path": "src/module.py", "role": "source", "severity": "review"},
+     {"bytes": 1602, "lines": 801, "path": "src/tests/helper.py", "role": "test", "severity": "review"}
+    ],
+    "traceback": false
+   },
+   "inventory: uncommitted changes": {
+    "exit": 0,
+    "findings": [
+     {"bytes": 60000, "lines": 1, "path": "02_Assets/AST-D01-02_Design-Tokens.css", "role": "source", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "05_Records/REC-A01-001_Example.md", "role": "text", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "05_Records/Records-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "07_Documentation/Library-Revision-History.md", "role": "text", "severity": "review"},
+     {"bytes": 302, "lines": 151, "path": "AGENTS.md", "role": "agent instructions", "severity": "review"},
+     {"bytes": 1002, "lines": 501, "path": "ARCHITECTURE.md", "role": "architecture or design", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "Library-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 502, "lines": 251, "path": "README.md", "role": "README", "severity": "review"},
+     {"bytes": 100, "path": "bun.lock", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "bytes/060000.txt", "role": "text", "severity": "review"},
+     {"bytes": 100000, "lines": 1, "path": "bytes/100000.txt", "role": "text", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "check-report/report.md", "role": "text", "severity": "review"},
+     {"bytes": 60000, "path": "dist/app.js", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "diverged/on-main.txt", "role": "text", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "docs/Topic-Index.md", "role": "register", "severity": "review"},
+     {"bytes": 60000, "path": "docs/audits/framework/pilot2/plan-draft.md", "role": "generated", "severity": "generated"},
+     {"bytes": 100001, "lines": 1, "path": "history/grows.txt", "role": "text", "severity": "critical"},
+     {"bytes": 4500, "lines": 450, "path": "history/same-role-renamed.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 801, "lines": 401, "path": "lines/400-and-unterminated.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "lines/401.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 60000, "lines": 1, "path": "lines/few-lines-many-bytes.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 101053, "lines": 402, "path": "lines/many-lines-critical-bytes.tsx", "role": "UI component", "severity": "critical"},
+     {"bytes": 60000, "path": "package-lock.json", "role": "generated", "severity": "generated"},
+     {"bytes": 60000, "lines": 1, "path": "seed.md", "role": "text", "severity": "review"},
+     {"bytes": 802, "lines": 401, "path": "src/components/Panel.tsx", "role": "UI component", "severity": "review"},
+     {"bytes": 1002, "lines": 501, "path": "src/module.py", "role": "source", "severity": "review"},
+     {"bytes": 1602, "lines": 801, "path": "src/tests/helper.py", "role": "test", "severity": "review"}
+    ],
+    "traceback": false
+   },
+   "policy: missing": {
+    "exit": 1,
+    "findings": null,
+    "traceback": true
+   },
+   "policy: no keys": {
+    "same as": "policy: missing"
+   },
+   "policy: not JSON": {
+    "same as": "policy: missing"
+   },
+   "range: diverged branches use the merge base": {
+    "exit": 0,
+    "findings": [
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "diverged/on-side.txt", "previous_severity": null, "role": "text", "severity": "review"}
+    ],
+    "traceback": false
+   },
+   "range: every change": {
+    "exit": 0,
+    "findings": [
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "02_Assets/AST-D01-02_Design-Tokens.css", "previous_severity": null, "role": "source", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "05_Records/REC-A01-001_Example.md", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "05_Records/Records-Index.md", "previous_severity": null, "role": "register", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "07_Documentation/Library-Revision-History.md", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 302, "bytes": 302, "line_delta": 151, "lines": 151, "old_path": null, "path": "AGENTS.md", "previous_severity": null, "role": "agent instructions", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "ARCHITECTURE.md", "previous_severity": null, "role": "architecture or design", "severity": "review"},
+     {"action": "Review readability during normal review", "byte_delta": 602, "bytes": 602, "line_delta": 301, "lines": 301, "old_path": null, "path": "DESIGN.md", "previous_severity": null, "role": "architecture or design", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "Library-Index.md", "previous_severity": null, "role": "register", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 502, "bytes": 502, "line_delta": 251, "lines": 251, "old_path": null, "path": "README.md", "previous_severity": null, "role": "README", "severity": "review"},
+     {"action": "Review generated size separately", "byte_delta": 100, "bytes": 100, "old_path": null, "path": "bun.lock", "previous_severity": null, "role": "generated", "severity": "generated"},
+     {"action": "Review readability during normal review", "byte_delta": 30000, "bytes": 30000, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/030000.txt", "previous_severity": null, "role": "text", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 59999, "bytes": 59999, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/059999.txt", "previous_severity": null, "role": "text", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/060000.txt", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 100000, "bytes": 100000, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/100000.txt", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Record rationale, owner and follow-up", "byte_delta": 100001, "bytes": 100001, "line_delta": 1, "lines": 1, "old_path": null, "path": "bytes/100001.txt", "previous_severity": null, "role": "text", "severity": "critical"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "check-report/report.md", "previous_severity": null, "role": "text", "severity": "review"},
+     {"action": "Review generated size separately", "byte_delta": 60000, "bytes": 60000, "old_path": null, "path": "dist/app.js", "previous_severity": null, "role": "generated", "severity": "generated"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "docs/Topic-Index.md", "previous_severity": null, "role": "register", "severity": "review"},
+     {"action": "Review generated size separately", "byte_delta": 60000, "bytes": 60000, "old_path": null, "path": "docs/audits/framework/pilot2/plan-draft.md", "previous_severity": null, "role": "generated", "severity": "generated"},
+     {"action": "Retire resolved excess", "byte_delta": -60000, "bytes": 0, "line_delta": -1, "lines": 0, "old_path": "history/becomes-symlink.txt", "path": "history/becomes-symlink.txt", "previous_severity": "review", "role": "text", "severity": "normal"},
+     {"action": "Retire resolved excess", "byte_delta": -100001, "bytes": 0, "line_delta": -1, "lines": 0, "old_path": "history/deleted-critical.txt", "path": "history/deleted-critical.txt", "previous_severity": "critical", "role": "text", "severity": "normal"},
+     {"action": "Retire resolved excess", "byte_delta": -60000, "bytes": 0, "line_delta": -1, "lines": 0, "old_path": "history/deleted-review.txt", "path": "history/deleted-review.txt", "previous_severity": "review", "role": "text", "severity": "normal"},
+     {"action": "Record rationale, owner and follow-up", "byte_delta": 40001, "bytes": 100001, "line_delta": 0, "lines": 1, "old_path": "history/grows.txt", "path": "history/grows.txt", "previous_severity": "review", "role": "text", "severity": "critical"},
+     {"action": "Retire resolved excess", "byte_delta": 0, "bytes": 4950, "line_delta": 0, "lines": 450, "old_path": "history/other-role.tsx", "path": "history/other-role.test.tsx", "previous_severity": "review", "role": "test", "severity": "normal"},
+     {"action": "Review organization and size", "byte_delta": 0, "bytes": 4500, "line_delta": 0, "lines": 450, "old_path": "history/same-role.tsx", "path": "history/same-role-renamed.tsx", "previous_severity": "review", "role": "UI component", "severity": "review"},
+     {"action": "Retire resolved excess", "byte_delta": -60000, "bytes": 0, "line_delta": -1, "lines": 0, "old_path": "history/shrinks-to-empty.txt", "path": "history/shrinks-to-empty.txt", "previous_severity": "review", "role": "text", "severity": "normal"},
+     {"action": "Retire resolved excess", "byte_delta": -59900, "bytes": 100, "line_delta": 0, "lines": 1, "old_path": "history/shrinks-to-normal.txt", "path": "history/shrinks-to-normal.txt", "previous_severity": "review", "role": "text", "severity": "normal"},
+     {"action": "Retire resolved excess", "byte_delta": -30000, "bytes": 30000, "line_delta": 0, "lines": 1, "old_path": "history/shrinks-to-warning.txt", "path": "history/shrinks-to-warning.txt", "previous_severity": "review", "role": "text", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 501, "bytes": 501, "line_delta": 251, "lines": 251, "old_path": null, "path": "lines/250-and-unterminated.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 502, "bytes": 502, "line_delta": 251, "lines": 251, "old_path": null, "path": "lines/251.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 801, "bytes": 801, "line_delta": 401, "lines": 401, "old_path": null, "path": "lines/400-and-unterminated.tsx", "previous_severity": null, "role": "UI component", "severity": "review"},
+     {"action": "Review readability during normal review", "byte_delta": 800, "bytes": 800, "line_delta": 400, "lines": 400, "old_path": null, "path": "lines/400.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "lines/401.tsx", "previous_severity": null, "role": "UI component", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "lines/few-lines-many-bytes.tsx", "previous_severity": null, "role": "UI component", "severity": "review"},
+     {"action": "Record rationale, owner and follow-up", "byte_delta": 101053, "bytes": 101053, "line_delta": 402, "lines": 402, "old_path": null, "path": "lines/many-lines-critical-bytes.tsx", "previous_severity": null, "role": "UI component", "severity": "critical"},
+     {"action": "Review generated size separately", "byte_delta": 60000, "bytes": 60000, "old_path": null, "path": "package-lock.json", "previous_severity": null, "role": "generated", "severity": "generated"},
+     {"action": "Review readability during normal review", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "scripts/example.test.mjs", "previous_severity": null, "role": "test", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 802, "bytes": 802, "line_delta": 401, "lines": 401, "old_path": null, "path": "src/components/Panel.tsx", "previous_severity": null, "role": "UI component", "severity": "review"},
+     {"action": "Review organization and size", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "src/module.py", "previous_severity": null, "role": "source", "severity": "review"},
+     {"action": "Review readability during normal review", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "src/module.spec.ts", "previous_severity": null, "role": "test", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 1002, "bytes": 1002, "line_delta": 501, "lines": 501, "old_path": null, "path": "src/test_module.py", "previous_severity": null, "role": "test", "severity": "warning"},
+     {"action": "Review organization and size", "byte_delta": 1602, "bytes": 1602, "line_delta": 801, "lines": 801, "old_path": null, "path": "src/tests/helper.py", "previous_severity": null, "role": "test", "severity": "review"},
+     {"action": "Review readability during normal review", "byte_delta": 30000, "bytes": 30000, "line_delta": 1, "lines": 1, "old_path": null, "path": "text/café with space.txt", "previous_severity": null, "role": "text", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 1004, "bytes": 1004, "line_delta": 251, "lines": 251, "old_path": null, "path": "text/crlf.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 753, "bytes": 753, "line_delta": 251, "lines": 251, "old_path": null, "path": "text/lf.tsx", "previous_severity": null, "role": "UI component", "severity": "warning"},
+     {"action": "Review readability during normal review", "byte_delta": 30000, "bytes": 30000, "line_delta": 1, "lines": 1, "old_path": null, "path": "text/multibyte.txt", "previous_severity": null, "role": "text", "severity": "warning"}
+    ],
+    "traceback": false
+   },
+   "range: from a nested directory": {
+    "same as": "range: every change"
+   },
+   "range: head defaults to HEAD": {
+    "exit": 0,
+    "findings": [
+     {"action": "Review organization and size", "byte_delta": 60000, "bytes": 60000, "line_delta": 1, "lines": 1, "old_path": null, "path": "diverged/on-main.txt", "previous_severity": null, "role": "text", "severity": "review"}
+    ],
+    "traceback": false
+   },
+   "range: no changes": {
+    "exit": 0,
+    "findings": [],
+    "traceback": false
+   },
+   "range: no merge base": {
+    "same as": "range: unknown base"
+   },
+   "range: unknown base": {
+    "exit": 2,
+    "findings": null,
+    "traceback": false
+   },
+   "range: unknown head": {
+    "same as": "range: unknown base"
+   },
+   "runtime: git missing": {
+    "same as": "range: unknown base"
+   }
+  }
+ },
+ "commits": {
+  "after": "f6894d4386f1c11c9b878a8d0b2a7b383821d9fa",
+  "before": "81b500f6fa1f12b22722ad45e62d817fa792dea6",
+  "main": "917f5d0955b410508e8ad4ca0171ea8de48dbc32",
+  "side": "8f113dbde767b81d0a55bfd55f34149fb373e17d",
+  "unrelated": "d0949e0d4c9e23c4f4dfda4386d8d0a7cc769bd1"
+ },
+ "sources": {
+  "array-framework": {
+   "path": "scripts/file_maintainability.py",
+   "sha256": "417a2655b1d9ae7610c623d2e8cd1b25961dc7f71d939fa36664f7894759e0ee"
+  },
+  "design": {
+   "path": "08_Tools/file_maintainability.py",
+   "sha256": "417a2655b1d9ae7610c623d2e8cd1b25961dc7f71d939fa36664f7894759e0ee"
+  },
+  "pageworks": {
+   "path": "scripts/file_maintainability.py",
+   "sha256": "75c44af0daf8dc824e1e054e035f79606e630191ff327317665050e873bdd1a4"
+  }
+ }
+}
