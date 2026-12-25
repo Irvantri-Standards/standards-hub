@@ -1,0 +1,7 @@
+# Decision Records
+
+One file per decision, based on `TPL-G01-04` (`G01 §5.8.8`). To change a decision, add a new record and update only the old one's status line.
+
+| Record | Status |
+| --- | --- |
+| [0001 — Adopt Standards Design for standards-hub](0001-adopt-standards-design.md) | Accepted |

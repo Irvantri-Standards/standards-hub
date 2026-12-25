@@ -1,0 +1,11 @@
+# High-risk (R2) paths — G01 §5.3.5 / TPL-G01-06. Mirrors "R2 paths" in AGENTS.md §5.
+# Single-identity model (ADR 0001): review is not enforced (required approvals = 0);
+# this file marks which PRs need the Repository Owner's closer look.
+# Paths not listed here are not R2. Do not add a catch-all `*` rule.
+
+# Agent rules and decisions
+/AGENTS.md    @haryirfantri
+/docs/adr/    @haryirfantri
+
+# Shared workflows that other repositories run, and repository automation
+/.github/     @haryirfantri
