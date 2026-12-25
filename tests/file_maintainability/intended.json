@@ -1,0 +1,15 @@
+{
+ "all": {
+  "policy: missing": {"exit": 2, "stderr": ["comparison unavailable"]},
+  "policy: not JSON": {"exit": 2, "stderr": ["comparison unavailable"]},
+  "policy: no keys": {"exit": 2, "stderr": ["comparison unavailable"]},
+  "range: unknown base": {"exit": 2, "stderr": ["comparison unavailable"]},
+  "range: unknown head": {"exit": 2, "stderr": ["comparison unavailable"]},
+  "range: no merge base": {"exit": 2, "stderr": ["comparison unavailable"]},
+  "runtime: git missing": {"exit": 2, "stderr": ["Missing required runtime: git", "unavailable", "'git'"]}
+ },
+ "pageworks": {
+  "inventory: outside any repository": {"same as": "inventory: top level"},
+  "inventory: inside a sibling checkout": {"same as": "inventory: top level"}
+ }
+}

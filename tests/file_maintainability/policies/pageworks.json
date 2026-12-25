@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "lines": {
+    "agent instructions": [
+      100,
+      150
+    ],
+    "README": [
+      150,
+      250
+    ],
+    "register": [
+      250,
+      400
+    ],
+    "normative standard": [
+      400,
+      600
+    ],
+    "master specification": [
+      600,
+      1000
+    ],
+    "architecture or design": [
+      300,
+      500
+    ],
+    "source": [
+      300,
+      500
+    ],
+    "UI component": [
+      250,
+      400
+    ],
+    "test": [
+      500,
+      800
+    ]
+  },
+  "bytes": [
+    30000,
+    60000,
+    100000
+  ],
+  "paths": {},
+  "exclusions": {
+    "generated": [
+      "*lock.json",
+      "bun.lock",
+      "dist/*",
+      "docs/audits/framework/*/plan-draft.md"
+    ],
+    "vendored": [
+      ".agents/skills/archify/*",
+      ".agents/skills/archify-pr/*",
+      ".claude/skills/archify/*",
+      ".claude/skills/archify-pr/*",
+      "06_Dependencies/vendor/*"
+    ],
+    "historical evidence": [
+      "docs/audits/framework/pilot1-finalized/*.json",
+      "docs/audits/framework/pilot1-finalized/*.md"
+    ],
+    "inventory snapshot": [
+      "scripts/file-maintainability-baseline.json"
+    ]
+  }
+}
