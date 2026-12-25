@@ -15,4 +15,4 @@ The home for anything that applies across all Irvantri Standards repositories. S
 
 ## Where the rules live
 
-The standards, the neutrality checker, its policies and the trust manifest are in [standards-design](https://github.com/Irvantri-Standards/standards-design). Work on the neutrality check is tracked in [standards-design#388](https://github.com/Irvantri-Standards/standards-design/issues/388).
+The standards, the neutrality checker, its policies and the trust manifest are in [standards-design](https://github.com/Irvantri-Standards/standards-design). The check runs in enforcing mode under [REC-A04-113](https://github.com/Irvantri-Standards/standards-design/blob/main/05_Records/REC-A04-113_Enforcing-Neutrality-Mode-Decision.md). Work on it is tracked in the [issues of standards-design](https://github.com/Irvantri-Standards/standards-design/issues).
