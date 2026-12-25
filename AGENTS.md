@@ -1,6 +1,6 @@
 # AGENTS.md — `standards-hub` Operating Rules
 
-The home for anything that applies across all Irvantri Standards repositories, at present one reusable GitHub Actions workflow. Something used by only one repository belongs in that repository.
+The home for anything that applies across all Irvantri Standards repositories, at present two reusable GitHub Actions workflows. Something used by only one repository belongs in that repository.
 
 These rules bind every AI platform and human contributor. They follow [Standards Design](https://github.com/Irvantri-Standards/standards-design) `G01`, `G03`, `H01` and `H02` at the editions in §5; those standards prevail over this file. Keep this file within 150 lines and 24,000 characters.
 
@@ -41,7 +41,7 @@ There is no check command and no Required Check yet, so state in each pull reque
 - **Commands:** check = none yet (§4) · e2e, dev, smoke = N/A
 - **Required checks:** verify = none yet (§4) · e2e = N/A
 - **Type check / lint:** none — no source code
-- **Supported environment:** `ubuntu-24.04` with Node 22 for the neutrality workflow
+- **Supported environment:** `ubuntu-24.04`, with Node 22 for the neutrality workflow and Python 3.12 for the recorded-edition workflow
 - **Identity model:** `single-identity model` · **Credentials:** `existing sign-ins` · **Agents may merge:** `on authorization` ([ADR 0001](docs/adr/0001-adopt-standards-design.md)) · **Agent identities:** none
 - **Deploy, previews, rollback, live smoke, bundle budget:** N/A — nothing is deployed
 
