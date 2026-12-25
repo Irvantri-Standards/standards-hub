@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repository": "irvantri-standards/standards-hub",
   "checkerRevision": "3b139602bc7803a298740833e1b254ba05e54a0f",
-  "policyRevision": "b2843ed02a09487bac813ec13acf7f6e8aa0116e",
+  "policyRevision": "9362ead035202b2456938c28e342dfc23e35f52c",
   "policyVersion": "pilot-v1",
   "expectedMode": "enforcing",
   "environments": [
