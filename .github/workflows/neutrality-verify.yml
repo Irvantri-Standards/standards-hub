@@ -1,4 +1,4 @@
-name: Array Framework neutrality rehearsal
+name: Standards neutrality (report-only)
 
 on:
   workflow_call:
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   neutrality:
-    if: ${{ github.event_name == 'pull_request' && github.repository == 'Irvantri-Standards/standards-array-framework' }}
+    if: ${{ github.event_name == 'pull_request' && contains(fromJSON('["Irvantri-Standards/standards-design","Irvantri-Standards/standards-array-framework","Irvantri-Standards/standards-pageworks"]'), github.repository) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -31,8 +31,8 @@ jobs:
 
       - name: Run externally trusted neutrality check
         env:
-          # Merge commit of standards-design#405, which published the report-only manifest.
-          TRUST_MANIFEST_REV: "f16f9b29aa605a29ba7ea17bc820e50a6aed226a"
+          # Merge commit of standards-design#409, which enrolled the three active repositories.
+          TRUST_MANIFEST_REV: "576e2b8898a45cb400f259936f2669e0d1541da3"
           TRUST_MANIFEST_PATH: "08_Tools/platform-neutrality/trust-manifest.json"
           STANDARDS_URL: "https://github.com/Irvantri-Standards/standards-design.git"
           TARGET_REPO: ${{ github.repository }}
