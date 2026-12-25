@@ -16,5 +16,3 @@ The home for anything that applies across all Irvantri Standards repositories. S
 ## Where the rules live
 
 The standards, the neutrality checker, its policies and the trust manifest are in [standards-design](https://github.com/Irvantri-Standards/standards-design). Work on the neutrality check is tracked in [standards-design#388](https://github.com/Irvantri-Standards/standards-design/issues/388).
-
-<!-- Enforcing test: a harmless change. -->
