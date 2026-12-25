@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "repository": "irvantri-standards/standards-hub",
+  "checkerRevision": "3b139602bc7803a298740833e1b254ba05e54a0f",
+  "policyRevision": "b2843ed02a09487bac813ec13acf7f6e8aa0116e",
+  "policyVersion": "pilot-v1",
+  "expectedMode": "enforcing",
+  "environments": [
+    { "id": "ubuntu-node22", "os": "ubuntu-24.04", "runtime": "node22", "host": "none", "runner": "github-hosted" }
+  ],
+  "operations": [
+    { "id": "verify", "environment": "ubuntu-node22", "capability": "repository-read", "optional": false,
+      "acceptance": "Every tracked path is scanned or excluded with a reason." }
+  ],
+  "paths": [
+    { "pattern": "README.md", "operation": "verify", "kind": "content", "decision": "D1" },
+    { "pattern": ".github/workflows/", "operation": "verify", "kind": "ci", "decision": "D1" }
+  ],
+  "decisions": [
+    { "id": "D1", "operation": "verify", "boundary": "repository", "rationale": "No platform dependency is declared.",
+      "alternative": "Declare an adapter with contract tests.", "authority": "standards-design-388", "disposition": "isolated" }
+  ],
+  "adapters": [],
+  "waiverRefs": []
+}
