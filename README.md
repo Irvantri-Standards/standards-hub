@@ -8,6 +8,7 @@ The home for anything that applies across all Irvantri Standards repositories. S
 | --- | --- | --- |
 | [`neutrality-verify.yml`](.github/workflows/neutrality-verify.yml) | Reusable workflow that scans a pull request for platform dependencies. The trust manifest in `standards-design` sets the mode | `standards-design`, `standards-array-framework`, `standards-pageworks` |
 | [`edition-watch.yml`](.github/workflows/edition-watch.yml) | Reusable workflow that reports repositories whose recorded edition of a standard is behind the approved one. It covers the active repositories listed in `standards-design` and returns a report to its caller | `standards-design` |
+| [`file_maintainability.py`](scripts/file_maintainability.py) | Checker that reports large files (`H01 §5.9`). Its findings are advice and never fail a run. Other repositories will keep an identical copy ([ADR 0002](docs/adr/0002-share-file-size-checker-as-identical-copies.md)) | None yet |
 
 ## How it is used
 
@@ -43,6 +44,19 @@ compare:
     contents: read
   uses: Irvantri-Standards/standards-hub/.github/workflows/edition-watch.yml@<full commit SHA> # <hub pull request>
 ```
+
+### `file_maintainability.py`
+
+Needs Python 3.12 and Git, and installs nothing.
+
+```sh
+python3 scripts/file_maintainability.py --inventory --repo <checkout> --policy <policy file>
+python3 scripts/file_maintainability.py --base <commit> --head <commit> --repo <checkout> --policy <policy file>
+```
+
+- **Defaults:** `--repo` is the checkout that contains the script, `--policy` is `file-maintainability.json` beside the script, and `--head` is `HEAD`. This repository has no policy of its own, so name one here.
+- **Output:** a JSON list of findings, with exit code `0` whatever their severity.
+- **Fails when:** the report cannot be made, for example without Git or with an unknown commit or a bad policy. The exit code is `2`, standard output is empty and standard error gives the cause. Never treat that as a clean report.
 
 ## Upgrade or roll back
 

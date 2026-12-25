@@ -47,8 +47,11 @@ def cases(commits, base):
     }
 
 
-def answers(checker, policy, tool_dir):
-    """Run one checker, placed in the fixture checkout as its repository places it."""
+def answers(checker, policy, tool_dir, errors=None):
+    """Run one checker, placed in the fixture checkout as its repository places it.
+
+    `errors`, if given, receives each case's standard error.
+    """
     with tempfile.TemporaryDirectory(prefix="file size ") as tmp:
         base = Path(tmp).resolve()
         repo = base / "fixture checkout"
@@ -70,6 +73,8 @@ def answers(checker, policy, tool_dir):
                 env["PATH"] = str(base / "empty bin")
             done = subprocess.run([sys.executable, str(script), *args], cwd=repo / start, env=env,
                                   capture_output=True, text=True, check=False)
+            if errors is not None:
+                errors[name] = done.stderr
             found[name] = {"exit": done.returncode,
                            "findings": json.loads(done.stdout) if done.stdout else None,
                            "traceback": "Traceback" in done.stderr}
