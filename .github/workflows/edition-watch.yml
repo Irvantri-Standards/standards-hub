@@ -1,0 +1,69 @@
+name: Recorded editions of standards
+
+# Compares the editions each repository records in AGENTS.md with the approved
+# ones in standards-design (standards-design#445). It reads public files only.
+# The caller decides what to do with the result. The job fails when a source
+# cannot be read, so a caller must never treat a failed run as current.
+
+on:
+  workflow_call:
+    inputs:
+      at:
+        description: Read repositories at past commits, for testing (space-separated Irvantri-Standards/<repository>=<full SHA>)
+        type: string
+        default: ""
+    outputs:
+      action_needed:
+        description: "true when a repository is behind or its record has a problem, otherwise false"
+        value: ${{ jobs.compare.outputs.action_needed }}
+      report:
+        description: Markdown report
+        value: ${{ jobs.compare.outputs.report }}
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      action_needed: ${{ steps.compare.outputs.action_needed }}
+      report: ${{ steps.compare.outputs.report }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: Irvantri-Standards/standards-design
+          ref: b4ee946a0176031046d8acc85493acecefc4e2c4 # standards-design#446
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Compare recorded and approved editions
+        id: compare
+        env:
+          AT: ${{ inputs.at }}
+        run: |
+          read -ra commits <<< "$AT"
+          args=()
+          for commit in "${commits[@]}"; do args+=(--at "$commit"); done
+          report="$RUNNER_TEMP/editions.md"
+          rc=0
+          python3 08_Tools/edition_watch.py --summary "$report" "${args[@]}" || rc=$?
+          # No report: the script stopped early, for example on an invalid `at` value.
+          [ -f "$report" ] || exit 1
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          case "$rc" in
+            0) echo "action_needed=false" >> "$GITHUB_OUTPUT" ;;
+            2) echo "action_needed=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$rc" ;;
+          esac
+          {
+            echo "report<<EDITION_WATCH_REPORT"
+            cat "$report"
+            echo "EDITION_WATCH_REPORT"
+          } >> "$GITHUB_OUTPUT"
