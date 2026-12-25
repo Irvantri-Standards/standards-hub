@@ -1,2 +1,2 @@
-// Test only: stands in for the checks of a repository.
-console.log("check passed");
+// Test only: a failing check.
+process.exit(1);
