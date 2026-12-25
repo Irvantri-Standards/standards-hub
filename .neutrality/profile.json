@@ -21,5 +21,5 @@
       "alternative": "Declare an adapter with contract tests.", "authority": "standards-design-388", "disposition": "isolated" }
   ],
   "adapters": [],
-  "waiverRefs": []
+  "waiverRefs": ["REC-A04-999"]
 }
