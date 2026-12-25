@@ -6,7 +6,7 @@ The home for anything that applies across all Irvantri Standards repositories. S
 
 | Item | Purpose | Used by |
 | --- | --- | --- |
-| [`neutrality-verify.yml`](.github/workflows/neutrality-verify.yml) | Reusable workflow that scans a pull request for platform dependencies. Report-only | `standards-design`, `standards-array-framework`, `standards-pageworks` |
+| [`neutrality-verify.yml`](.github/workflows/neutrality-verify.yml) | Reusable workflow that scans a pull request for platform dependencies. The trust manifest in `standards-design` sets the mode | `standards-design`, `standards-array-framework`, `standards-pageworks` |
 
 ## How it is used
 

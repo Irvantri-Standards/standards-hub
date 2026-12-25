@@ -31,8 +31,8 @@ jobs:
 
       - name: Run externally trusted neutrality check
         env:
-          # Merge commit of standards-design#417, which enrolled standards-hub in enforcing mode.
-          TRUST_MANIFEST_REV: "2ba129caaa06ca3b86e01976b81dce52ab172839"
+          # Merge commit of standards-design#426, which set every enrolled repository to enforcing mode.
+          TRUST_MANIFEST_REV: "9c90f210cc95416390e86e14381c3eae8eddfeb3"
           TRUST_MANIFEST_PATH: "08_Tools/platform-neutrality/trust-manifest.json"
           STANDARDS_URL: "https://github.com/Irvantri-Standards/standards-design.git"
           TARGET_REPO: ${{ github.repository }}
