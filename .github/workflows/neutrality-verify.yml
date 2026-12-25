@@ -1,4 +1,4 @@
-name: Standards neutrality (report-only)
+name: Standards neutrality
 
 on:
   workflow_call:
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   neutrality:
-    if: ${{ github.event_name == 'pull_request' && contains(fromJSON('["Irvantri-Standards/standards-design","Irvantri-Standards/standards-array-framework","Irvantri-Standards/standards-pageworks"]'), github.repository) }}
+    if: ${{ github.event_name == 'pull_request' && contains(fromJSON('["Irvantri-Standards/standards-design","Irvantri-Standards/standards-array-framework","Irvantri-Standards/standards-pageworks","Irvantri-Standards/standards-hub"]'), github.repository) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -31,8 +31,8 @@ jobs:
 
       - name: Run externally trusted neutrality check
         env:
-          # Merge commit of standards-design#409, which enrolled the three active repositories.
-          TRUST_MANIFEST_REV: "576e2b8898a45cb400f259936f2669e0d1541da3"
+          # Merge commit of standards-design#417, which enrolled standards-hub in enforcing mode.
+          TRUST_MANIFEST_REV: "2ba129caaa06ca3b86e01976b81dce52ab172839"
           TRUST_MANIFEST_PATH: "08_Tools/platform-neutrality/trust-manifest.json"
           STANDARDS_URL: "https://github.com/Irvantri-Standards/standards-design.git"
           TARGET_REPO: ${{ github.repository }}
@@ -81,7 +81,7 @@ jobs:
           git -C "$lib" worktree add --quiet --detach "$gov_dir" "$gov_rev" || untrusted "governance checkout failed"
 
           [[ "$policy_kind" == "standards-design" ]] || untrusted "unexpected policy source"
-          [[ "$(field binding.mode)" == "report-only" ]] || untrusted "expected report-only binding"
+          [[ "$(field binding.mode)" =~ ^(report-only|enforcing)$ ]] || untrusted "unexpected mode"
           git -C "$lib" fetch --quiet --depth=1 "$STANDARDS_URL" "$policy_rev" || untrusted "policy revision unavailable"
           git -C "$lib" worktree add --quiet --detach "$policy_dir" "$policy_rev" || untrusted "policy checkout failed"
           policy_file="$policy_dir/$policy_rel"
