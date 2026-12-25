@@ -1,0 +1,108 @@
+name: Array Framework neutrality rehearsal
+
+on:
+  workflow_call:
+    inputs:
+      prior:
+        description: Prior Verify job outcome (pass or fail)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  neutrality:
+    if: ${{ github.event_name == 'pull_request' && github.repository == 'Irvantri-Standards/standards-array-framework' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+
+      - name: Run externally trusted neutrality check
+        env:
+          # Merge commit of standards-design#405, which published the report-only manifest.
+          TRUST_MANIFEST_REV: "f16f9b29aa605a29ba7ea17bc820e50a6aed226a"
+          TRUST_MANIFEST_PATH: "08_Tools/platform-neutrality/trust-manifest.json"
+          STANDARDS_URL: "https://github.com/Irvantri-Standards/standards-design.git"
+          TARGET_REPO: ${{ github.repository }}
+          TARGET_SUBJECT: ${{ github.event.pull_request.head.sha }}
+          TARGET_ENV: ubuntu-node22
+          PRIOR_OUTCOME: ${{ inputs.prior }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/neutrality"
+          lib="$RUNNER_TEMP/neutrality-library"
+          manifest_dir="$RUNNER_TEMP/neutrality-manifest"
+          checker_dir="$RUNNER_TEMP/neutrality-checker"
+          policy_dir="$RUNNER_TEMP/neutrality-policy"
+          gov_dir="$RUNNER_TEMP/neutrality-governance"
+          mkdir -p "$out"
+          untrusted() {
+            printf '{"prototype":true,"completion":"incomplete","stage":"trust","outcome":"fail","subject":"%s"}\n' "$TARGET_SUBJECT" > "$out/report.json"
+            echo "neutrality: incomplete, stage trust: $1"
+            exit 1
+          }
+          [[ "$TARGET_SUBJECT" =~ ^[0-9a-f]{40}$ ]] || untrusted "invalid subject SHA"
+          [[ "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" == "$TARGET_SUBJECT" ]] || untrusted "checkout differs from PR head"
+          [[ "$TRUST_MANIFEST_REV" =~ ^[0-9a-f]{40}$ ]] || untrusted "TRUST_MANIFEST_REV not pinned"
+          [[ "$PRIOR_OUTCOME" == "pass" || "$PRIOR_OUTCOME" == "fail" ]] || untrusted "invalid prior outcome"
+
+          # Separate clone so candidate checkout credentials never touch public fetches.
+          git init --quiet "$lib" || untrusted "library init failed"
+          git -C "$lib" fetch --quiet --depth=1 "$STANDARDS_URL" "$TRUST_MANIFEST_REV" || untrusted "manifest revision unavailable"
+          git -C "$lib" worktree add --quiet --detach "$manifest_dir" "$TRUST_MANIFEST_REV" || untrusted "manifest checkout failed"
+          git -C "$lib" show "$TRUST_MANIFEST_REV:$TRUST_MANIFEST_PATH" > "$out/trust-manifest.json" 2>/dev/null || untrusted "manifest file missing"
+
+          resolved=$(node "$manifest_dir/08_Tools/platform-neutrality/run.mjs" \
+            --resolve-trust "$out/trust-manifest.json" --repository "$TARGET_REPO") || untrusted "repository not enrolled or invalid manifest"
+          field() {
+            node -e 'const r = JSON.parse(process.argv[1]); const v = process.argv[2].split(".").reduce((a, k) => a?.[k], r); if (typeof v !== "string") process.exit(1); process.stdout.write(v);' "$resolved" "$1"
+          }
+          checker_rev=$(field binding.checkerRevision) || untrusted "invalid checkerRevision"
+          policy_rev=$(field binding.policyRevision) || untrusted "invalid policyRevision"
+          gov_rev=$(field governanceRevision) || untrusted "invalid governanceRevision"
+          policy_kind=$(field policySource.kind) || untrusted "invalid policySource.kind"
+          policy_rel=$(field policySource.path) || untrusted "invalid policySource.path"
+
+          git -C "$lib" fetch --quiet --depth=1 "$STANDARDS_URL" "$checker_rev" || untrusted "checker revision unavailable"
+          git -C "$lib" worktree add --quiet --detach "$checker_dir" "$checker_rev" || untrusted "checker checkout failed"
+          git -C "$lib" fetch --quiet --depth=1 "$STANDARDS_URL" "$gov_rev" || untrusted "governance revision unavailable"
+          git -C "$lib" worktree add --quiet --detach "$gov_dir" "$gov_rev" || untrusted "governance checkout failed"
+
+          [[ "$policy_kind" == "standards-design" ]] || untrusted "unexpected policy source"
+          [[ "$(field binding.mode)" == "report-only" ]] || untrusted "expected report-only binding"
+          git -C "$lib" fetch --quiet --depth=1 "$STANDARDS_URL" "$policy_rev" || untrusted "policy revision unavailable"
+          git -C "$lib" worktree add --quiet --detach "$policy_dir" "$policy_rev" || untrusted "policy checkout failed"
+          policy_file="$policy_dir/$policy_rel"
+
+          node "$checker_dir/08_Tools/platform-neutrality/run.mjs" \
+            --repo "$GITHUB_WORKSPACE" \
+            --subject "$TARGET_SUBJECT" \
+            --trust-manifest "$out/trust-manifest.json" \
+            --repository "$TARGET_REPO" \
+            --governance-repo "$gov_dir" \
+            --governance-rev "$gov_rev" \
+            --policy "$policy_file" \
+            --environment "$TARGET_ENV" \
+            --prior "$PRIOR_OUTCOME" \
+            --out "$out"
+
+      - name: Keep neutrality report
+        if: ${{ always() && github.event_name == 'pull_request' && github.event.pull_request.head.sha != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: neutrality-report-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/neutrality/report.json
+          if-no-files-found: error
+          retention-days: 14
