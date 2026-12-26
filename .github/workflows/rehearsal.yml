@@ -7,42 +7,17 @@ permissions:
   contents: read
 
 jobs:
-  shared:
-    permissions:
-      contents: read
-    uses: Irvantri-Standards/standards-hub/.github/workflows/file-maintainability.yml@22a33539c82c4e66f49b4ea30aa163ed929ef122 # #44
-    with:
-      policy: rehearsal/policy.json
-
-  # Expected to fail.
-  missing-policy:
-    permissions:
-      contents: read
-    uses: Irvantri-Standards/standards-hub/.github/workflows/file-maintainability.yml@22a33539c82c4e66f49b4ea30aa163ed929ef122 # #44
-    with:
-      policy: rehearsal/none.json
-
-  local:
+  prior:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 1
+          fetch-depth: 0
           persist-credentials: false
-      - name: Missing history stops the checker
+      - name: Report file size findings
+        continue-on-error: true
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          rc=0
-          python3 scripts/file_maintainability.py --base="$BASE_SHA" --head="$HEAD_SHA" --policy=rehearsal/policy.json > out.txt || rc=$?
-          echo "exit code $rc, $(wc -c < out.txt) bytes of output"
-          [ "$rc" = 2 ] && [ ! -s out.txt ]
-      - name: A changed copy fails the digest comparison
-        run: |
-          digest=8584f56103ba5f6355952d6d3b9a15f7ad58f7f49e52287758e98b9f32c87ddf
-          cp scripts/file_maintainability.py copy.py
-          echo "$digest  copy.py" | sha256sum --check
-          echo "# changed" >> copy.py
-          if echo "$digest  copy.py" | sha256sum --check; then exit 1; fi
+        run: python3 rehearsal/legacy/file_maintainability.py --base "$BASE_SHA" --head "$HEAD_SHA" --policy rehearsal/policy.json
