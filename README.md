@@ -73,11 +73,12 @@ To roll back, open a pull request in the calling repository that restores the pr
 | Ruleset | Applies to | What it does |
 | --- | --- | --- |
 | [`Protect main`](https://github.com/Irvantri-Standards/standards-hub/rules/30508853) | `main` | Requires a pull request with squash merge, the check `verify` and an up-to-date branch, and blocks force pushes and deletion |
+| [`Neutrality`](https://github.com/Irvantri-Standards/standards-hub/rules/30549094) | `main` | Requires the `standards-neutrality` App check. Only the Repository Owner disables it, for example while the App has an outage |
 | [`enforcing-test`](https://github.com/Irvantri-Standards/standards-hub/rules/30486934) | `enforcing-test` | Requires the `standards-neutrality` App check, for rehearsals only |
 
-The App check also reports on pull requests into `main` here, but the ruleset does not require it.
-
 ## Where the rules live
+
+[ARCHITECTURE.md](ARCHITECTURE.md) describes how the parts connect.
 
 The standards, the neutrality checker, its policies and the trust manifest are in [standards-design](https://github.com/Irvantri-Standards/standards-design). The check runs in enforcing mode under [REC-A04-113](https://github.com/Irvantri-Standards/standards-design/blob/main/05_Records/REC-A04-113_Enforcing-Neutrality-Mode-Decision.md). Work on it is tracked in the [issues of standards-design](https://github.com/Irvantri-Standards/standards-design/issues).
 
