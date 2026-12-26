@@ -16,7 +16,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parent.parent
 OWNER = "@haryirfantri"
 # Removing one of these from both AGENTS.md and CODEOWNERS must still fail.
-REQUIRED_R2 = {"AGENTS.md", ".github/", "docs/adr/", "scripts/", "tests/"}
+REQUIRED_R2 = {"AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/", "docs/adr/", "scripts/", "tests/"}
 VERIFY = ".github/workflows/ci.yml"
 VERIFY_TRIGGERS = {"pull_request", "push", "workflow_dispatch"}
 VERIFY_COMMANDS = ("python3 scripts/verify.py", "python3 -m unittest discover -s tests")
