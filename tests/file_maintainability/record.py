@@ -89,7 +89,7 @@ def answers(checker, policy, tool_dir, errors=None):
 
 def share_repeats(found):
     """Replace an answer that repeats an earlier case with that case's name."""
-    kept = {}
+    kept: dict[str, dict] = {}
     for name, answer in found.items():
         first = next((other for other, value in kept.items() if value == answer), None)
         kept[name] = {"same as": first} if first else answer
@@ -120,7 +120,7 @@ def main():
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--check", action="store_true", help="compare with recorded.json instead of writing it")
     args = parser.parse_args()
-    record = {"sources": {}, "answers": {}}
+    record: dict[str, dict] = {"sources": {}, "answers": {}}
     checkers = {name: getattr(args, name.replace("-", "_")) / tool_dir / "file_maintainability.py"
                 for name, tool_dir in TOOL_DIR.items()}
     with ThreadPoolExecutor() as pool:

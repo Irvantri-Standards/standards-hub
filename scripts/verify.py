@@ -2,7 +2,8 @@
 
 Checks the tracked files of the checkout that contains this script: AGENTS.md
 limits, R2 paths against CODEOWNERS, workflow safety rules, relative Markdown
-links and the other doc checks of G01 §5.8.9. Prints one line per problem.
+links, the other doc checks of G01 §5.8.9 and the pinned Python tools. Prints one
+line per problem.
 
 Exit codes: 0 no problems, 1 problems found, 2 the checks could not run.
 """
@@ -12,15 +13,21 @@ import subprocess
 import sys
 from fnmatch import fnmatchcase
 from pathlib import Path
+from typing import NamedTuple
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 OWNER = "@haryirfantri"
 # Removing one of these from both AGENTS.md and CODEOWNERS must still fail.
-REQUIRED_R2 = {"AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/", "docs/adr/", "scripts/", "tests/"}
+REQUIRED_R2 = {"AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/", "docs/adr/", "scripts/", "tests/",
+               "pyproject.toml"}
 VERIFY = ".github/workflows/ci.yml"
 VERIFY_TRIGGERS = {"pull_request", "push", "workflow_dispatch"}
-VERIFY_COMMANDS = ("python3 scripts/verify.py", "python3 -m unittest discover -s tests")
+PIP_LOCK, TOOLS_LOCK = "scripts/requirements-pip.txt", "scripts/requirements.txt"
+INSTALLS = tuple(f"python3 -m pip install --require-hashes -r {lock}" for lock in (PIP_LOCK, TOOLS_LOCK))
+VERIFY_COMMANDS = (*INSTALLS, "python3 -m ruff check", "python3 -m mypy", "python3 scripts/verify.py",
+                   "python3 -m unittest discover -s tests")
+OTHER_LOCKFILES = {"poetry.lock", "uv.lock", "Pipfile.lock", "pdm.lock", "pylock.toml"}
 FORBIDDEN_TRIGGERS = {"pull_request_target", "workflow_run"}
 SHIMS = ("CLAUDE.md", "GEMINI.md")
 ADR_INDEX = "docs/adr/README.md"
@@ -66,75 +73,96 @@ def scalar(raw, number):
     return value
 
 
-def read_yaml(source):
-    lines = []  # [indent, text, line number]
-    for number, raw in enumerate(source.splitlines(), 1):
-        if "\t" in raw[:len(raw) - len(raw.lstrip())]:
-            raise Unsupported(f"line {number}: tab indentation")
-        lines.append([len(raw) - len(raw.lstrip()), raw.strip(), number])
-    position = 0
+class Line(NamedTuple):
+    indent: int
+    text: str
+    number: int
 
-    def peek():
-        nonlocal position
-        while position < len(lines) and (not lines[position][1] or lines[position][1].startswith("#")):
-            position += 1
-        return lines[position] if position < len(lines) else None
 
-    def block_text(parent, number):
-        nonlocal position
+class Reader:
+    def __init__(self, source):
+        self.lines = []
+        self.position = 0
+        for number, raw in enumerate(source.splitlines(), 1):
+            text = raw.lstrip()
+            if "\t" in raw[:len(raw) - len(text)]:
+                raise Unsupported(f"line {number}: tab indentation")
+            self.lines.append(Line(len(raw) - len(text), raw.strip(), number))
+
+    def document(self):
+        first = self.peek()
+        document = self.node(first.indent) if first else {}
+        if left := self.peek():
+            raise Unsupported(f"line {left.number}: unexpected indentation")
+        return document
+
+    def peek(self):
+        """The next line with content, or None."""
+        while self.position < len(self.lines):
+            line = self.lines[self.position]
+            if line.text and not line.text.startswith("#"):
+                return line
+            self.position += 1
+        return None
+
+    def node(self, indent):
+        current = self.peek()
+        return self.sequence(indent) if current and current.text.startswith("- ") else self.mapping(indent)
+
+    def sequence(self, indent):
+        result = []
+        while (current := self.peek()) and current.indent == indent and current.text.startswith("- "):
+            inner = current.text[2:].lstrip()
+            if KEY.match(inner):
+                # A mapping that starts on the line of the dash: read it as if the dash were a space.
+                below = indent + len(current.text) - len(inner)
+                self.lines[self.position] = Line(below, inner, current.number)
+                result.append(self.node(below))
+            else:
+                self.position += 1
+                result.append(scalar(inner, current.number))
+        return result
+
+    def mapping(self, indent):
+        result = {}
+        while (current := self.peek()) and current.indent == indent and not current.text.startswith("- "):
+            match = KEY.match(current.text)
+            if not match:
+                raise Unsupported(f"line {current.number}: unsupported YAML syntax")
+            key = match[1].strip("\"'")
+            if key in result:
+                raise Unsupported(f"line {current.number}: duplicate key {key}")
+            self.position += 1
+            result[key] = self.value(match[2] or "", indent, current.number)
+        return result
+
+    def value(self, raw, indent, number):
+        if re.fullmatch(r"[|>][+-]?(?:\s+#.*)?", raw):
+            return self.block_text(indent, number)
+        value = scalar(raw, number)
+        if value or raw.startswith(('"', "'")):
+            return value
+        following = self.peek()
+        if following and (following.indent > indent
+                          or following.indent == indent and following.text.startswith("- ")):
+            return self.node(following.indent)
+        return value
+
+    def block_text(self, parent, number):
         body = []
-        while position < len(lines) and (not lines[position][1] or lines[position][0] > parent):
-            body.append(lines[position][1])
-            position += 1
+        while self.position < len(self.lines):
+            line = self.lines[self.position]
+            if line.text and line.indent <= parent:
+                break
+            body.append(line.text)
+            self.position += 1
         value = Text("\n".join(body).strip())
         value.line = number
         return value
 
-    def value_of(raw, indent, number):
-        if raw and re.fullmatch(r"[|>][+-]?(?:\s+#.*)?", raw):
-            return block_text(indent, number)
-        value = scalar(raw or "", number)
-        if value or (raw or "").startswith(('"', "'")):
-            return value
-        following = peek()
-        if following and following[0] > indent:
-            return node(following[0])
-        if following and following[0] == indent and following[1].startswith("- "):
-            return node(indent)
-        return value
 
-    def node(indent):
-        nonlocal position
-        is_list = lines[position][1].startswith("- ")
-        result = [] if is_list else {}
-        while (current := peek()) and current[0] == indent:
-            _, text, number = current
-            if text.startswith("- ") != is_list:
-                break
-            if is_list:
-                inner = text[2:].lstrip()
-                if KEY.match(inner):
-                    current[0], current[1] = indent + len(text) - len(inner), inner
-                    result.append(node(current[0]))
-                else:
-                    position += 1
-                    result.append(scalar(inner, number))
-                continue
-            match = KEY.match(text)
-            if not match:
-                raise Unsupported(f"line {number}: unsupported YAML syntax")
-            key = match[1].strip("\"'")
-            if key in result:
-                raise Unsupported(f"line {number}: duplicate key {key}")
-            position += 1
-            result[key] = value_of(match[2], indent, number)
-        return result
-
-    first = peek()
-    document = node(first[0]) if first else {}
-    if (left := peek()):
-        raise Unsupported(f"line {left[2]}: unexpected indentation")
-    return document
+def read_yaml(source):
+    return Reader(source).document()
 
 
 def as_map(value):
@@ -231,6 +259,9 @@ def check_verify(workflow):
     for command in VERIFY_COMMANDS:
         if command not in commands:
             problems.append(f"{VERIFY}: job verify must run {command}")
+    for command in sorted(commands):
+        if re.search(r"\bpip3? install\b", command) and command not in INSTALLS:
+            problems.append(f"{VERIFY}: job verify must install only from the lockfiles")
     return problems
 
 
@@ -246,8 +277,8 @@ def check_agents(source):
 
 
 def check_owners(agents, owners):
-    section = re.search(r"^### R2 paths[^\n]*\n(.*?)(?=^#|\Z)", agents, re.M | re.S)
-    listed = set(re.findall(r"^- `([^`]+)`", section[1], re.M)) if section else set()
+    section = re.search(r"^### R2 paths[^\n]*\n(.*?)(?=^#|\Z)", agents, re.MULTILINE | re.DOTALL)
+    listed = set(re.findall(r"^- `([^`]+)`", section[1], re.MULTILINE)) if section else set()
     owned, problems = set(), []
     for line in owners.splitlines():
         fields = line.split("#")[0].split()
@@ -261,16 +292,34 @@ def check_owners(agents, owners):
     return problems
 
 
+# --- Python tools (H01 §5.4.2, §5.4.6 item 1) ------------------------------
+
+def check_lockfile(path, source):
+    """Every requirement needs one exact version and at least one hash."""
+    entries = re.sub(r"^\s*#.*$", "", source, flags=re.MULTILINE).replace("\\\n", " ").splitlines()
+    entries = [entry.strip() for entry in entries if entry.strip()]
+    pinned = re.compile(r"[\w.-]+==[\w.+!-]+(?:\s+--hash=sha256:[0-9a-f]{64})+")
+    problems = [f"{path}: {entry.split()[0]} needs an exact version and hashes"
+                for entry in entries if not pinned.fullmatch(entry)]
+    return problems if entries else [f"{path}: no requirements"]
+
+
+def check_other_lockfiles(tracked):
+    return [f"{path}: lockfile of another package manager; this repository uses pip"
+            for path in sorted(tracked) if path.rsplit("/", 1)[-1] in OTHER_LOCKFILES]
+
+
 # --- Markdown links -------------------------------------------------------
 
 def without_code(source):
-    source = re.sub(r"<!--.*?-->", "", source, flags=re.S)
-    return re.sub(r"^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?(?:^ {0,3}\1[`~]*[ \t]*$|\Z)", "", source, flags=re.M | re.S)
+    source = re.sub(r"<!--.*?-->", "", source, flags=re.DOTALL)
+    return re.sub(r"^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?(?:^ {0,3}\1[`~]*[ \t]*$|\Z)", "", source, flags=re.MULTILINE | re.DOTALL)
 
 
 def anchors(source):
-    found, counts = set(), {}
-    for heading in re.findall(r"^#{1,6}\s+(.+?)\s*#*\s*$", without_code(source), re.M):
+    found: set[str] = set()
+    counts: dict[str, int] = {}
+    for heading in re.findall(r"^#{1,6}\s+(.+?)\s*#*\s*$", without_code(source), re.MULTILINE):
         text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading).lower()
         slug = re.sub(r"[^\w\- ]", "", text).replace(" ", "-")
         count = counts.get(slug, 0)
@@ -283,9 +332,9 @@ def check_links(path, source, root, tracked):
     problems = []
     text = re.sub(r"(`+)[^`\n]+\1", "", without_code(source))
     targets = re.findall(r"\]\(\s*<?([^)\s>]+)", text)
-    targets += re.findall(r"^ {0,3}\[[^\]\n]+\]:\s*<?([^>\s]+)", text, re.M)
+    targets += re.findall(r"^ {0,3}\[[^\]\n]+\]:\s*<?([^>\s]+)", text, re.MULTILINE)
     for target in targets:
-        if re.match(r"[a-z][a-z0-9+.-]*:|//", target, re.I):
+        if re.match(r"[a-z][a-z0-9+.-]*:|//", target, re.IGNORECASE):
             continue
         name, _, fragment = unquote(target).partition("#")
         base = root if name.startswith("/") else (root / path).parent
@@ -334,7 +383,7 @@ def check_sections(source):
     References to a standard are written in a code span, or follow its code or a quoted name.
     """
     text = without_code(source)
-    sections = set(re.findall(r"^#{2,6} (\d+(?:\.\d+)*)\.?\s", text, re.M))
+    sections = set(re.findall(r"^#{2,6} (\d+(?:\.\d+)*)\.?\s", text, re.MULTILINE))
     named = re.findall(r"AGENTS\.md`? §(\d+(?:\.\d+)*)", text)
     plain = SPAN.sub("`", text)
     own = re.findall(r"(?<![A-Z]\d\d )(?<!` )(?<!`)§(\d+(?:\.\d+)*)", plain)
@@ -375,7 +424,7 @@ def verify(root, tracked):
     def read(path):
         return (root / path).read_text(encoding="utf-8")
 
-    needed = ("AGENTS.md", ".github/CODEOWNERS", VERIFY, ADR_INDEX, *SHIMS)
+    needed = ("AGENTS.md", ".github/CODEOWNERS", VERIFY, ADR_INDEX, *SHIMS, PIP_LOCK, TOOLS_LOCK)
     problems = [f"{path}: missing" for path in needed if path not in tracked]
     if problems:
         return problems
@@ -384,6 +433,9 @@ def verify(root, tracked):
     problems += check_sections(read("AGENTS.md"))
     problems += check_adr_index(read(ADR_INDEX), tracked)
     problems += check_skills(tracked, lambda path: (root / path).read_bytes().replace(b"\r\n", b"\n"))
+    problems += check_other_lockfiles(tracked)
+    for path in (PIP_LOCK, TOOLS_LOCK):
+        problems += check_lockfile(path, read(path))
     for path in SHIMS:
         problems += check_shim(path, read(path))
     for path in ("AGENTS.md", "ARCHITECTURE.md", *SHIMS):

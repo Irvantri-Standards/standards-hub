@@ -1,6 +1,5 @@
 """Tests for scripts/file_maintainability.py against the contract and the recorded reference answers."""
 
-import importlib.util
 import json
 import os
 import subprocess
@@ -9,20 +8,17 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "file_maintainability.py"
 FIXTURES = ROOT / "tests" / "file_maintainability"
-sys.path.insert(0, str(FIXTURES))
+sys.path[:0] = [str(SCRIPT.parent), str(FIXTURES)]
 
-import record  # noqa: E402
-from fixture_repo import GIT_ENV, build  # noqa: E402
-
-# Loaded by path: the fixture directory has the same name as the script.
-spec = importlib.util.spec_from_file_location("shared_file_maintainability", SCRIPT)
-check = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(check)
+import file_maintainability as check
+import record
+from fixture_repo import GIT_ENV, build
 
 DESIGN = FIXTURES / "policies" / "design.json"
 
@@ -38,7 +34,7 @@ class RecordedAnswers(unittest.TestCase):
     def test_every_case_for_every_policy(self):
         recorded = json.loads(record.RECORDED.read_text(encoding="utf-8"))
         intended = json.loads((FIXTURES / "intended.json").read_text(encoding="utf-8"))
-        errors = {name: {} for name in record.TOOL_DIR}
+        errors: dict[str, dict[str, str]] = {name: {} for name in record.TOOL_DIR}
         with ThreadPoolExecutor() as pool:
             jobs = {name: pool.submit(record.answers, SCRIPT, FIXTURES / "policies" / f"{name}.json",
                                       tool_dir, errors[name]) for name, tool_dir in record.TOOL_DIR.items()}
@@ -65,6 +61,11 @@ class RecordedAnswers(unittest.TestCase):
 
 class RepositoryOption(unittest.TestCase):
     """The script runs from here on a checkout elsewhere, as the reusable workflow will run it."""
+
+    base: Path
+    repo: Path
+    commits: dict[str, str]
+    answers: dict[str, Any]
 
     @classmethod
     def setUpClass(cls):
@@ -105,7 +106,7 @@ class RepositoryOption(unittest.TestCase):
 
     def test_an_unusable_policy_is_an_error(self):
         good = json.loads(DESIGN.read_text(encoding="utf-8"))
-        cases = {f"without {key}": ({k: v for k, v in good.items() if k != key}, f"missing key '{key}'")
+        cases: dict[str, tuple[Any, str]] = {f"without {key}": ({k: v for k, v in good.items() if k != key}, f"missing key '{key}'")
                  for key in ("paths", "exclusions", "lines", "bytes")}
         cases |= {"list": ([], "wrong structure"), "two sizes": ({**good, "bytes": [1, 2]}, "wrong structure"),
                   "text size": ({**good, "bytes": [1, 2, "3"]}, "wrong structure"),

@@ -9,7 +9,7 @@ Files changed and why (one line each). Explain anything outside the issue's scop
 
 - **Self-re-review:** Reviewed commit `<full SHA>` — <result and any corrections or unresolved findings>.
 
-Commands run and their results (`python3 scripts/verify.py && python3 -m unittest discover -s tests`, manual checks), or "not run locally — no EXEC:local; relying on CI" and name any delegated run with its exact commit SHA.
+Commands run and their results (`python3 -m ruff check && python3 -m mypy && python3 scripts/verify.py && python3 -m unittest discover -s tests`, manual checks), or "not run locally — no EXEC:local; relying on CI" and name any delegated run with its exact commit SHA.
 Evidence for each acceptance criterion in the issue.
 
 ### Platform neutrality (where applicable)

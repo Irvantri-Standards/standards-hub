@@ -1,0 +1,22 @@
+# Lint and type-check settings (H01 §5.4.3), as in Standards Design.
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+# Ruff's default rules. EXE001 reads file mode bits, which Windows checkouts lack.
+ignore = ["EXE001"]
+# C901 stops new functions that are hard to test.
+extend-select = ["C901"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.mypy]
+python_version = "3.12"
+files = ["scripts", "tests"]
+mypy_path = "scripts:tests:tests/file_maintainability"
+explicit_package_bases = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true

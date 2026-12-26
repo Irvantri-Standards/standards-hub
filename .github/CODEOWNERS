@@ -12,6 +12,7 @@
 # Shared workflows that other repositories run, and repository automation
 /.github/     @haryirfantri
 
-# The Verify Check and its tests
+# The Verify Check, its tests, tools and settings
 /scripts/     @haryirfantri
 /tests/       @haryirfantri
+/pyproject.toml @haryirfantri
