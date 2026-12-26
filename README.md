@@ -72,7 +72,7 @@ To roll back, open a pull request in the calling repository that restores the pr
 
 | Ruleset | Applies to | What it does |
 | --- | --- | --- |
-| [`Protect main`](https://github.com/Irvantri-Standards/standards-hub/rules/30508853) | `main` | Requires a pull request with squash merge, and blocks force pushes and deletion |
+| [`Protect main`](https://github.com/Irvantri-Standards/standards-hub/rules/30508853) | `main` | Requires a pull request with squash merge, the check `verify` and an up-to-date branch, and blocks force pushes and deletion |
 | [`enforcing-test`](https://github.com/Irvantri-Standards/standards-hub/rules/30486934) | `enforcing-test` | Requires the `standards-neutrality` App check, for rehearsals only |
 
 The App check is not required on this repository's `main`.

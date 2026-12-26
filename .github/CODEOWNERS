@@ -5,6 +5,8 @@
 
 # Agent rules and decisions
 /AGENTS.md    @haryirfantri
+/CLAUDE.md    @haryirfantri
+/GEMINI.md    @haryirfantri
 /docs/adr/    @haryirfantri
 
 # Shared workflows that other repositories run, and repository automation
