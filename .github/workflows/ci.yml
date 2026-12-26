@@ -46,3 +46,14 @@ jobs:
 
       - name: Run the tests
         run: python3 -m unittest discover -s tests
+
+  # Shared neutrality scan (ADR 0004), pinned like in every other repository. The GitHub App
+  # standards-neutrality verifies its evidence and posts its own check.
+  shared-neutrality:
+    if: ${{ always() && github.event_name == 'pull_request' && github.base_ref == 'main' }}
+    needs: verify
+    permissions:
+      contents: read
+    uses: Irvantri-Standards/standards-hub/.github/workflows/neutrality-verify.yml@a17e3e0d4c2986791a551715e0e41216569f2175 # enforcing, #8
+    with:
+      prior: ${{ needs.verify.result == 'success' && 'pass' || 'fail' }}

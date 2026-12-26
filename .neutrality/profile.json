@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "repository": "irvantri-standards/standards-hub",
+  "checkerRevision": "3b139602bc7803a298740833e1b254ba05e54a0f",
+  "policyRevision": "9362ead035202b2456938c28e342dfc23e35f52c",
+  "policyVersion": "pilot-v1",
+  "expectedMode": "enforcing",
+  "environments": [
+    {
+      "id": "ubuntu-node22",
+      "os": "ubuntu-24.04",
+      "runtime": "node22",
+      "host": "none",
+      "runner": "github-hosted"
+    },
+    {
+      "id": "ubuntu-python312",
+      "os": "ubuntu-24.04",
+      "runtime": "python3.12",
+      "host": "none",
+      "runner": "github-hosted"
+    }
+  ],
+  "operations": [
+    {
+      "id": "verify",
+      "environment": "ubuntu-node22",
+      "capability": "repository-read",
+      "optional": false,
+      "acceptance": "Every tracked path is scanned or excluded with a reason."
+    },
+    {
+      "id": "shared-workflows",
+      "environment": "ubuntu-node22",
+      "capability": "github-actions",
+      "optional": false,
+      "acceptance": "Other repositories run the neutrality and recorded-edition workflows on GitHub. Without GitHub they are unsupported and stop."
+    },
+    {
+      "id": "repository-check",
+      "environment": "ubuntu-python312",
+      "capability": "git-and-python",
+      "optional": false,
+      "acceptance": "Lint, types, rules and tests pass, also from another folder. Without Git the rule check stops with a message and reports no pass."
+    },
+    {
+      "id": "file-size-report",
+      "environment": "ubuntu-python312",
+      "capability": "git-and-python",
+      "optional": true,
+      "acceptance": "The report lists large files of the named checkout, from any folder. Without Git, or with an unknown revision, it stops with a message and gives no result."
+    }
+  ],
+  "paths": [
+    {
+      "pattern": "README.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": ".github/workflows/",
+      "operation": "shared-workflows",
+      "kind": "ci",
+      "decision": "D2"
+    },
+    {
+      "pattern": "scripts/",
+      "operation": "repository-check",
+      "kind": "code",
+      "decision": "D3"
+    },
+    {
+      "pattern": "tests/",
+      "operation": "repository-check",
+      "kind": "code",
+      "decision": "D3"
+    },
+    {
+      "pattern": "pyproject.toml",
+      "operation": "repository-check",
+      "kind": "code",
+      "decision": "D3"
+    },
+    {
+      "pattern": "scripts/file_maintainability.py",
+      "operation": "file-size-report",
+      "kind": "code",
+      "decision": "D4"
+    },
+    {
+      "pattern": "tests/file_maintainability/",
+      "operation": "file-size-report",
+      "kind": "code",
+      "decision": "D4"
+    },
+    {
+      "pattern": "tests/test_file_maintainability.py",
+      "operation": "file-size-report",
+      "kind": "code",
+      "decision": "D4"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "operation": "verify",
+      "boundary": "repository",
+      "rationale": "No platform dependency is declared for these paths; they are scanned as shared.",
+      "alternative": "Declare an adapter with contract tests.",
+      "authority": "ADR-0004",
+      "disposition": "isolated"
+    },
+    {
+      "id": "D2",
+      "operation": "shared-workflows",
+      "boundary": ".github/workflows/",
+      "rationale": "GitHub is the required host of the repository and runs these workflows.",
+      "alternative": "None accepted. Without GitHub the operation is unsupported and stops or hands off.",
+      "authority": "REC-A04-094",
+      "disposition": "isolated"
+    },
+    {
+      "id": "D3",
+      "operation": "repository-check",
+      "boundary": "scripts/verify.py and tests/test_verify.py",
+      "rationale": "The rule check asks Git for the tracked files, and its test starts Git and the current Python executable. They name no shell or fixed path.",
+      "alternative": "Listing the folder without Git was rejected: it would include files that are not part of the repository.",
+      "authority": "ADR-0004",
+      "disposition": "intrinsic"
+    },
+    {
+      "id": "D4",
+      "operation": "file-size-report",
+      "boundary": "scripts/file_maintainability.py and its tests",
+      "rationale": "Comparing Git revisions needs Git. The tests start Git and the current Python executable. All find their files from their own location.",
+      "alternative": "Reading the Git object store without Git was rejected: it would duplicate Git in a dependency-free script.",
+      "authority": "ADR-0004",
+      "disposition": "intrinsic"
+    }
+  ],
+  "adapters": [],
+  "waiverRefs": []
+}

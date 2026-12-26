@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OWNER = "@haryirfantri"
 # Removing one of these from both AGENTS.md and CODEOWNERS must still fail.
 REQUIRED_R2 = {"AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/", "docs/adr/", "scripts/", "tests/",
-               "pyproject.toml"}
+               "pyproject.toml", ".neutrality/"}
 VERIFY = ".github/workflows/ci.yml"
 VERIFY_TRIGGERS = {"pull_request", "push", "workflow_dispatch"}
 PIP_LOCK, TOOLS_LOCK = "scripts/requirements-pip.txt", "scripts/requirements.txt"

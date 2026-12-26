@@ -6,7 +6,7 @@ The home for anything that applies across all Irvantri Standards repositories. S
 
 | Item | Purpose | Used by |
 | --- | --- | --- |
-| [`neutrality-verify.yml`](.github/workflows/neutrality-verify.yml) | Reusable workflow that scans a pull request for platform dependencies. The trust manifest in `standards-design` sets the mode | `standards-design`, `standards-array-framework`, `standards-pageworks` |
+| [`neutrality-verify.yml`](.github/workflows/neutrality-verify.yml) | Reusable workflow that scans a pull request for platform dependencies. The trust manifest in `standards-design` sets the mode | `standards-design`, `standards-array-framework`, `standards-pageworks`, this repository |
 | [`edition-watch.yml`](.github/workflows/edition-watch.yml) | Reusable workflow that reports repositories whose recorded edition of a standard is behind the approved one. It covers the active repositories listed in `standards-design` and returns a report to its caller | `standards-design` |
 | [`file_maintainability.py`](scripts/file_maintainability.py) | Checker that reports large files (`H01 §5.9`). Its findings are advice and never fail a run. Other repositories will keep an identical copy ([ADR 0002](docs/adr/0002-share-file-size-checker-as-identical-copies.md)) | None yet |
 
@@ -75,7 +75,7 @@ To roll back, open a pull request in the calling repository that restores the pr
 | [`Protect main`](https://github.com/Irvantri-Standards/standards-hub/rules/30508853) | `main` | Requires a pull request with squash merge, the check `verify` and an up-to-date branch, and blocks force pushes and deletion |
 | [`enforcing-test`](https://github.com/Irvantri-Standards/standards-hub/rules/30486934) | `enforcing-test` | Requires the `standards-neutrality` App check, for rehearsals only |
 
-The App check is not required on this repository's `main`.
+The App check also reports on pull requests into `main` here, but the ruleset does not require it.
 
 ## Where the rules live
 
