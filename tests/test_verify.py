@@ -156,6 +156,69 @@ class Links(unittest.TestCase):
                 self.assertEqual(len(self.problems(text)), 1)
 
 
+class DocChecks(unittest.TestCase):
+    TRACKED = {"AGENTS.md", ".github/workflows/ci.yml", "docs/adr/README.md", "docs/adr/0001-a.md", "tests/test_a.py"}
+
+    def test_quoted_paths(self):
+        good = ["`AGENTS.md`", "`@AGENTS.md`", "`ci.yml`", "`docs/adr/`", "`docs/adr`", "`tests/test_*.py`", "`./AGENTS.md`",
+                "`python3 tests/test_a.py && git -C x`", "`N/A`", "`<type>/<slug>`", "`ubuntu-24.04`", "`risk:R0`",
+                "none.md", "```sh\nnone/none.md\n```", "[`08_Tools/x.json`](https://example.com/x.json)"]
+        bad = ["`none.md`", "`@none.md`", "`docs/none.md`", "`docs/none/`", "`tests/none_*.py`", "`python3 scripts/none.py`",
+               "`ocs/adr/`", "`docs/ad`", "[`docs/none.md`](AGENTS.md)", "``docs/none.md``"]
+        for text in good:
+            with self.subTest(text):
+                self.assertEqual(verify.check_quoted_paths("AGENTS.md", text, self.TRACKED), [])
+        for text in bad:
+            with self.subTest(text):
+                self.assertEqual(len(verify.check_quoted_paths("AGENTS.md", text, self.TRACKED)), 1)
+
+    def test_own_sections(self):
+        head = "# Rules\n\n## 1. First\n\n### 1.2 Detail\n\n"
+        good = ["see §1", "see §1.2", "(§1)", "`AGENTS.md` §1", "`G01 §9`", "G01 §9.1", "`G01 §5.8`–`§9.9`", "`PUB-05` §9"]
+        bad = ["see §2", "see §1.3", "(§2)", "`AGENTS.md` §2", "`AGENTS.md §2`", "the paths in §2, and `G01 §1`"]
+        for text in good:
+            with self.subTest(text):
+                self.assertEqual(verify.check_sections(head + text), [])
+        for text in bad:
+            with self.subTest(text):
+                self.assertEqual(len(verify.check_sections(head + text)), 1)
+
+    def test_adr_index_lists_every_record(self):
+        self.assertEqual(verify.check_adr_index("[a](0001-a.md)", self.TRACKED), [])
+        self.assertIn("0001-a.md is not listed", verify.check_adr_index("0001-a.md", self.TRACKED)[0])
+
+    def test_shims_only_import(self):
+        self.assertEqual(verify.check_shim("CLAUDE.md", "@AGENTS.md\n\nRead [AGENTS.md](AGENTS.md).\n"), [])
+        for text in ("", "# Rules\n@AGENTS.md\n", "`@AGENTS.md`\n", "@AGENTS.md\n\nRead it.\n\nNever push.\n"):
+            with self.subTest(text):
+                self.assertEqual(len(verify.check_shim("CLAUDE.md", text)), 1)
+
+    def test_skill_copies_match(self):
+        source, copy = ".agents/skills/a/SKILL.md", ".claude/skills/a/SKILL.md"
+        for files, count in (({}, 0), ({source: b"1", copy: b"1"}, 0), ({source: b"1", copy: b"2"}, 1),
+                             ({source: b"1"}, 1), ({copy: b"1"}, 1)):
+            with self.subTest(files):
+                self.assertEqual(len(verify.check_skills(set(files), files.get)), count)
+
+    def test_each_check_runs_on_the_repository(self):
+        tracked = verify.tracked_files(ROOT)
+        cases = [("AGENTS.md", "\n`docs/none.md`\n", "quoted path docs/none.md"), ("AGENTS.md", "\nSee §99.\n", "§99"),
+                 ("GEMINI.md", "\nNever push.\n", "GEMINI.md: must only import"),
+                 ("CLAUDE.md", "\n`none.md`\n", "quoted path none.md"),
+                 ("docs/adr/9999-new.md", "# New\n", "9999-new.md is not listed"),
+                 (".agents/skills/a/SKILL.md", "# A\n", "differs from its source")]
+        for path, text, expected in cases:
+            with self.subTest(expected), tempfile.TemporaryDirectory(prefix="hub docs ") as folder:
+                root = Path(folder)
+                for name in tracked:
+                    (root / name).parent.mkdir(parents=True, exist_ok=True)
+                    (root / name).write_bytes((ROOT / name).read_bytes())
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                with (root / path).open("a", encoding="utf-8") as file:
+                    file.write(text)
+                self.assertIn(expected, "\n".join(verify.verify(root, tracked | {path})))
+
+
 class CommandLine(unittest.TestCase):
     def run_copy(self, prepare):
         """Run a copy of the script in a new repository, from another folder."""

@@ -36,7 +36,8 @@ These rules bind every AI platform and human contributor. They follow [Standards
 ## 4. Checks
 Run `python3 scripts/verify.py && python3 -m unittest discover -s tests` before you open a pull request. The job `verify` in `.github/workflows/ci.yml` runs both on every pull request. It needs Python 3.12 and Git and installs nothing.
 
-- `scripts/verify.py` checks this file's length, the R2 paths in §5 against `.github/CODEOWNERS`, the safety rules for every workflow, and relative Markdown links. It reads only simple block-style YAML and fails on syntax it does not know.
+- `scripts/verify.py` checks this file's length, the R2 paths in §5 against `.github/CODEOWNERS`, the safety rules for every workflow, and the doc checks of `G01 §5.8.9`: links, quoted paths, section references, the Decision Record index and shims. It reads only simple block-style YAML and fails on syntax it does not know.
+- To quote a path of another repository, make it the text of a link to that repository. Write a reference to a standard in a code span with its code, and one to this file as plain text.
 - Add tests for shared tools as `tests/test_*.py`. The same job picks them up.
 
 ## 5. Project profile
@@ -76,7 +77,7 @@ None beyond the actions pinned in the workflow files.
 | Field | Value |
 | --- | --- |
 | Standards and versions targeted | `G01 (v8.1.0)`, `G03 (v1.3.0)`, `H01 (v3.1.0)`, `H02 (v4.1.0)`. Adoption in progress; not verified as conforming |
-| Known gaps on 2026-12-26 | Work is tracked in [issue 26](https://github.com/Irvantri-Standards/standards-hub/issues/26). `scripts/verify.py` lacks four doc checks (`G01 §5.8.9`, items 1, 3, 5 and 6); no type checker or linter (`H01 §5.4.3`); no neutrality scan (`H01 §5.10`); no inspection cadence (`G03 §5.2.2`–`§5.2.3`) |
+| Known gaps on 2026-12-26 | Work is tracked in [issue 26](https://github.com/Irvantri-Standards/standards-hub/issues/26). No type checker or linter (`H01 §5.4.3`); no neutrality scan (`H01 §5.10`); no inspection cadence (`G03 §5.2.2`–`§5.2.3`) |
 | Deployed-app clauses marked `N/A` | `G02` and every deployed-app clause of `G01`, `H01` and `H02` — nothing is deployed |
-| Inspection cadence | Not registered yet in Standards Design's `08_Tools/product-inspections.json` |
+| Inspection cadence | Not registered yet in [`08_Tools/product-inspections.json`](https://github.com/Irvantri-Standards/standards-design/blob/main/08_Tools/product-inspections.json) of Standards Design |
 | Active waivers | none |
