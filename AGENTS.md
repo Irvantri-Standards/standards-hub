@@ -1,6 +1,6 @@
 # AGENTS.md — `standards-hub` Operating Rules
 
-The home for anything that applies across all Irvantri Standards repositories, at present two reusable GitHub Actions workflows. Something used by only one repository belongs in that repository.
+The home for anything that applies across all Irvantri Standards repositories, at present two reusable GitHub Actions workflows and a file-size checker. Something used by only one repository belongs in that repository.
 
 These rules bind every AI platform and human contributor. They follow [Standards Design](https://github.com/Irvantri-Standards/standards-design) `G01`, `G03`, `H01` and `H02` at the editions in §5; those standards prevail over this file. Keep this file within 150 lines and 24,000 characters.
 
@@ -30,6 +30,7 @@ These rules bind every AI platform and human contributor. They follow [Standards
 | Pin every action by full commit SHA with its version in a comment | A tag can move after review (`H01 §5.7.2`) | `verify`; review of the version |
 | Change `TRUST_MANIFEST_REV` only to a merged `standards-design` commit, in its own R2 pull request | It selects the checker, the policies and the mode for every calling repository | review |
 | After a neutrality workflow change merges, the Repository Owner updates the `standards-neutrality` App's accepted commits before any caller moves its pin | The App refuses a workflow commit it does not list | the App; review |
+| Change `scripts/file_maintainability.py` only here, following its contract ([ADR 0002](docs/adr/0002-share-file-size-checker-as-identical-copies.md)), and never write `recorded.json` from it | Other repositories will keep identical copies, and the recorded answers must stay independent of it | `verify`; review |
 | Keep the `enforcing-test` branch and its test files out of `main` | They contain deliberate failures for rehearsals | review |
 
 ## 4. Checks
@@ -43,7 +44,7 @@ Run `python3 scripts/verify.py && python3 -m unittest discover -s tests` before 
 - **Package manager:** none; no dependencies or lockfile · **Vendored paths:** none
 - **Commands:** check = `python3 scripts/verify.py && python3 -m unittest discover -s tests` · e2e, dev, smoke = N/A
 - **Required checks:** verify = `verify` (`ci.yml`), not yet required by the ruleset · e2e = N/A
-- **Type check / lint:** none — one small standard-library script and its tests, no type checker or linter installed
+- **Type check / lint:** none — two small standard-library scripts and their tests, no type checker or linter installed
 - **Supported environment:** `ubuntu-24.04`, with Node 22 for the neutrality workflow and Python 3.12 for the recorded-edition workflow and the check command
 - **Identity model:** `single-identity model` · **Credentials:** `existing sign-ins` · **Agents may merge:** `on authorization` ([ADR 0001](docs/adr/0001-adopt-standards-design.md)) · **Agent identities:** none
 - **Deploy, previews, rollback, live smoke, bundle budget:** N/A — nothing is deployed

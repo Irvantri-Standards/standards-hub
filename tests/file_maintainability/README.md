@@ -1,6 +1,6 @@
 # File-size checker fixtures
 
-Reference answers for the shared file-size checker that will be added to this repository. They follow the [contract](https://github.com/Irvantri-Standards/standards-design/issues/454) in Standards Design. The checker itself is not here yet.
+Reference answers for the shared file-size checker, [`scripts/file_maintainability.py`](../../scripts/file_maintainability.py). They follow the [contract](https://github.com/Irvantri-Standards/standards-design/blob/main/07_Documentation/99_Plans/specs/2026-12-25-file-maintainability-contract.md) in Standards Design. [`tests/test_file_maintainability.py`](../test_file_maintainability.py) compares the checker with them in the `verify` job.
 
 | File | Content |
 | --- | --- |
