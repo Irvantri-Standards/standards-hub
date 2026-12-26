@@ -1,8 +1,8 @@
 """Verify Check for standards-hub (H01 §5.3.1). Python 3.12 standard library only.
 
 Checks the tracked files of the checkout that contains this script: AGENTS.md
-limits, R2 paths against CODEOWNERS, workflow safety rules and relative
-Markdown links. Prints one line per problem.
+limits, R2 paths against CODEOWNERS, workflow safety rules, relative Markdown
+links and the other doc checks of G01 §5.8.9. Prints one line per problem.
 
 Exit codes: 0 no problems, 1 problems found, 2 the checks could not run.
 """
@@ -10,6 +10,7 @@ Exit codes: 0 no problems, 1 problems found, 2 the checks could not run.
 import re
 import subprocess
 import sys
+from fnmatch import fnmatchcase
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -21,6 +22,9 @@ VERIFY = ".github/workflows/ci.yml"
 VERIFY_TRIGGERS = {"pull_request", "push", "workflow_dispatch"}
 VERIFY_COMMANDS = ("python3 scripts/verify.py", "python3 -m unittest discover -s tests")
 FORBIDDEN_TRIGGERS = {"pull_request_target", "workflow_run"}
+SHIMS = ("CLAUDE.md", "GEMINI.md")
+ADR_INDEX = "docs/adr/README.md"
+SKILLS, SKILL_COPIES = ".agents/skills/", ".claude/skills/"
 
 
 # --- Workflow files -------------------------------------------------------
@@ -296,6 +300,68 @@ def check_links(path, source, root, tracked):
     return problems
 
 
+# --- Other doc checks (G01 §5.8.9, items 1, 3, 5 and 6) --------------------
+
+SPAN = re.compile(r"(`+)([^`\n]+)\1")
+
+
+def check_quoted_paths(path, source, tracked):
+    """Every word in a code span that looks like a path must exist here. `*` may stand for part of a name.
+
+    To quote a path of another repository, make it the text of a link to that repository.
+    """
+    problems = []
+    text = re.sub(r"\[[^\]\n]*\]\(https?://[^)\s]*\)", "", without_code(source))
+    for word in (word for span in SPAN.finditer(text) for word in span[2].split()):
+        name = word.removeprefix("@").removeprefix("./")
+        if name == "N/A" or not re.fullmatch(r"[\w.*-]+(?:/[\w.*-]+)*/?", name):
+            continue
+        if "/" in name:
+            pattern = name + "*" if name.endswith("/") else name
+            found = any(fnmatchcase(p, pattern) or p.startswith(name + "/") for p in tracked)
+        elif re.search(r"\.[a-z]+$", name):
+            found = any(fnmatchcase(p.rsplit("/", 1)[-1], name) for p in tracked)
+        else:
+            continue
+        if not found:
+            problems.append(f"{path}: quoted path {word} does not exist")
+    return problems
+
+
+def check_sections(source):
+    """References in AGENTS.md to its own sections: `AGENTS.md §N`, or §N outside a code span.
+
+    References to a standard are written in a code span, or follow its code or a quoted name.
+    """
+    text = without_code(source)
+    sections = set(re.findall(r"^#{2,6} (\d+(?:\.\d+)*)\.?\s", text, re.M))
+    named = re.findall(r"AGENTS\.md`? §(\d+(?:\.\d+)*)", text)
+    plain = SPAN.sub("`", text)
+    own = re.findall(r"(?<![A-Z]\d\d )(?<!` )(?<!`)§(\d+(?:\.\d+)*)", plain)
+    return [f"AGENTS.md: section §{number} does not exist" for number in sorted({*named, *own} - sections)]
+
+
+def check_adr_index(index, tracked):
+    records = (p.removeprefix("docs/adr/") for p in sorted(tracked) if p.startswith("docs/adr/") and p != ADR_INDEX)
+    return [f"{ADR_INDEX}: {name} is not listed" for name in records if f"({name})" not in index]
+
+
+def check_shim(path, source):
+    lines = [line for line in source.splitlines() if line.strip()]
+    if lines[:1] != ["@AGENTS.md"]:
+        return [f"{path}: must start with @AGENTS.md"]
+    return [f"{path}: must only import AGENTS.md and point to it"] if len(lines) > 2 else []
+
+
+def check_skills(tracked, read):
+    problems = []
+    names = {p.removeprefix(folder) for folder in (SKILLS, SKILL_COPIES) for p in tracked if p.startswith(folder)}
+    for name in sorted(names):
+        if not {SKILLS + name, SKILL_COPIES + name} <= tracked or read(SKILLS + name) != read(SKILL_COPIES + name):
+            problems.append(f"{SKILL_COPIES}{name}: differs from its source in {SKILLS}")
+    return problems
+
+
 # --- Entry point ----------------------------------------------------------
 
 def tracked_files(root):
@@ -309,12 +375,20 @@ def verify(root, tracked):
     def read(path):
         return (root / path).read_text(encoding="utf-8")
 
-    needed = ("AGENTS.md", ".github/CODEOWNERS", VERIFY)
+    needed = ("AGENTS.md", ".github/CODEOWNERS", VERIFY, ADR_INDEX, *SHIMS)
     problems = [f"{path}: missing" for path in needed if path not in tracked]
     if problems:
         return problems
     problems += check_agents(read("AGENTS.md"))
     problems += check_owners(read("AGENTS.md"), read(".github/CODEOWNERS"))
+    problems += check_sections(read("AGENTS.md"))
+    problems += check_adr_index(read(ADR_INDEX), tracked)
+    problems += check_skills(tracked, lambda path: (root / path).read_bytes().replace(b"\r\n", b"\n"))
+    for path in SHIMS:
+        problems += check_shim(path, read(path))
+    for path in ("AGENTS.md", "ARCHITECTURE.md", *SHIMS):
+        if path in tracked:
+            problems += check_quoted_paths(path, read(path), tracked)
     for path in sorted(tracked):
         if re.fullmatch(r"\.github/workflows/[^/]+\.ya?ml", path):
             problems += check_workflow(path, read(path))
