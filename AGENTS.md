@@ -82,7 +82,7 @@ None beyond the actions pinned in the workflow files.
 | Field | Value |
 | --- | --- |
 | Standards and versions targeted | `G01 (v8.1.0)`, `G03 (v1.3.0)`, `H01 (v3.1.0)`, `H02 (v4.1.0)`. Adoption in progress; not verified as conforming |
-| Known gaps on 2026-12-26 | Work is tracked in [issue 26](https://github.com/Irvantri-Standards/standards-hub/issues/26). The App check `standards-neutrality` is not required on `main`; no inspection cadence (`G03 §5.2.2`–`§5.2.3`) |
+| Known gaps on 2026-12-26 | The seven open findings of the [first inspection](docs/audits/2026-12-26-repository-baseline-inspection-report.md), tracked in [issue 36](https://github.com/Irvantri-Standards/standards-hub/issues/36) |
 | Deployed-app clauses marked `N/A` | `G02` and every deployed-app clause of `G01`, `H01` and `H02` — nothing is deployed |
-| Inspection cadence | Not registered yet in [`08_Tools/product-inspections.json`](https://github.com/Irvantri-Standards/standards-design/blob/main/08_Tools/product-inspections.json) of Standards Design |
+| Inspection cadence | `semi-annually`; baseline [2026-12-26](docs/audits/2026-12-26-repository-baseline-inspection-report.md), next review `2027-06-26`. Not registered yet in [`08_Tools/product-inspections.json`](https://github.com/Irvantri-Standards/standards-design/blob/main/08_Tools/product-inspections.json) of Standards Design (`G03 §5.2.3`) |
 | Active waivers | none |
