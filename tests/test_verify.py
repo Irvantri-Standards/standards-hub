@@ -128,6 +128,14 @@ class Rules(unittest.TestCase):
         self.assertEqual(verify.check_agents("x" * 24_000), [])
         self.assertIn("24,000 characters", verify.check_agents("x" * 24_001)[0])
 
+    def test_session_rule_states_the_window_and_the_checkpoint(self):
+        good = "- **Sessions (`G01 §5.10`):** Use the full context window. Stop at `90%`.\n"
+        self.assertEqual(verify.check_session_rule(good), [])
+        for text, count in ((good.replace("full context", "context"), 1), (good.replace("`90%`", "a limit"), 1),
+                            ("# Rules\n", 2), (f"<!--\n{good}-->\n", 2), (good.replace("Sessions", "Other"), 2)):
+            with self.subTest(text):
+                self.assertEqual(len(verify.check_session_rule(text)), count)
+
     def test_owners_mirror_the_r2_paths(self):
         self.assertEqual(verify.check_owners(self.AGENTS, self.OWNERS), [])
         cases = [
@@ -232,6 +240,16 @@ class DocChecks(unittest.TestCase):
                              ({source: b"1"}, 1), ({copy: b"1"}, 1)):
             with self.subTest(files):
                 self.assertEqual(len(verify.check_skills(set(files), files.get)), count)
+
+    def test_the_session_rule_check_runs_on_the_repository(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root, tracked = Path(folder), verify.tracked_files(ROOT)
+            for name in tracked:
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_bytes((ROOT / name).read_bytes())
+            rules = (root / "AGENTS.md").read_text(encoding="utf-8")
+            (root / "AGENTS.md").write_text(rules.replace("`90%`", "most"), encoding="utf-8")
+            self.assertEqual(verify.verify(root, tracked), ["AGENTS.md: the session rule does not mention `90%`"])
 
     def test_each_check_runs_on_the_repository(self):
         tracked = verify.tracked_files(ROOT)
