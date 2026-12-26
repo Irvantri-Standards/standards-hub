@@ -33,7 +33,9 @@ flowchart LR
 ### Recorded editions
 A scheduled workflow in `standards-design` calls the workflow here. It runs the comparison script of `standards-design` at a pinned commit, reads the public files of each active repository and returns a report. The caller decides what to do with it.
 
-### File-size checker
+### File sizes
+A pull request in a calling repository starts the workflow here, which checks out this repository at the workflow's own commit and the caller with its full history. The checker compares the two ends of the pull request under the caller's policy and prints its findings. No repository calls it yet.
+
 The checker is one file that needs only Python and Git. Other repositories will keep identical copies of it and their own policies, so a change here does not reach them until they copy it ([ADR 0002](docs/adr/0002-share-file-size-checker-as-identical-copies.md)).
 
 ## Invariants
@@ -41,7 +43,7 @@ The checker is one file that needs only Python and Git. Other repositories will 
 - A calling repository changes behavior only when it moves its own pin or copies a new version. Merging here changes nothing there.
 - Commits on `main` stay reachable, because callers depend on them.
 - Shared workflows read contents only, use no secrets and have a time limit.
-- An incomplete scan or comparison fails. It is never reported as a pass.
+- An incomplete scan, comparison or report fails. It is never reported as a pass.
 - The recorded answers of the file-size checker are made independently of the checker they test.
 - The checker, the policies and the mode of the neutrality scan come from `standards-design`, never from the pull request being scanned.
 

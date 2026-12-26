@@ -8,11 +8,12 @@ The home for anything that applies across all Irvantri Standards repositories. S
 | --- | --- | --- |
 | [`neutrality-verify.yml`](.github/workflows/neutrality-verify.yml) | Reusable workflow that scans a pull request for platform dependencies. The trust manifest in `standards-design` sets the mode | `standards-design`, `standards-array-framework`, `standards-pageworks`, this repository |
 | [`edition-watch.yml`](.github/workflows/edition-watch.yml) | Reusable workflow that reports repositories whose recorded edition of a standard is behind the approved one. It covers the active repositories listed in `standards-design` and returns a report to its caller | `standards-design` |
+| [`file-maintainability.yml`](.github/workflows/file-maintainability.yml) | Reusable workflow that runs the checker below on a pull request, with the caller's policy | None yet |
 | [`file_maintainability.py`](scripts/file_maintainability.py) | Checker that reports large files (`H01 §5.9`). Its findings are advice and never fail a run. Other repositories will keep an identical copy ([ADR 0002](docs/adr/0002-share-file-size-checker-as-identical-copies.md)) | None yet |
 
 ## How it is used
 
-Other repositories call a workflow at a full commit SHA, never at a branch. Both workflows have read-only access to contents (`contents: read`) and use no secrets.
+Other repositories call a workflow at a full commit SHA, never at a branch. The workflows have read-only access to contents (`contents: read`) and use no secrets.
 
 ### `neutrality-verify.yml`
 
@@ -43,6 +44,23 @@ compare:
   permissions:
     contents: read
   uses: Irvantri-Standards/standards-hub/.github/workflows/edition-watch.yml@<full commit SHA> # <hub pull request>
+```
+
+### `file-maintainability.yml`
+
+- **Runs on:** pull requests. On any other event its job is skipped.
+- **Input:** `policy`, required. The path of the policy file in the calling repository.
+- **Output:** the findings as JSON in the log of the step "Report file size findings". Findings are advice and never fail the job, whatever their severity.
+- **Fails when:** the report cannot be made, for example without a readable policy or with an unknown commit. Keep the job out of the required checks, so that this does not block a merge.
+- **Version:** the checker comes from the same commit as the workflow, so one pin covers both.
+
+```yaml
+file-sizes:
+  permissions:
+    contents: read
+  uses: Irvantri-Standards/standards-hub/.github/workflows/file-maintainability.yml@<full commit SHA> # <hub pull request>
+  with:
+    policy: scripts/file-maintainability.json
 ```
 
 ### `file_maintainability.py`
