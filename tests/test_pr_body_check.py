@@ -86,6 +86,23 @@ class CheckBodyTests(unittest.TestCase):
         self.assertIn("Platform: exactly one Platform field is required", pbc.check_body(body, PLATFORMS + ["ChatGPT (Web)"], enforce_surfaces=True))
 
 
+class HumanAuthorTests(unittest.TestCase):
+    def test_a_human_author_needs_no_platform_name(self):
+        for value in ("human author", "Human author", "human author (Repository Owner)"):
+            for surfaces in (False, True):
+                with self.subTest(value, surfaces=surfaces):
+                    body = GOOD.replace("Claude (Code / Web)", value)
+                    self.assertEqual(pbc.check_body(body, PLATFORMS, enforce_surfaces=surfaces), [])
+
+    def test_the_other_rules_still_apply(self):
+        for value in ("human", "human authors", "a human author", "<platform name, or human author>"):
+            with self.subTest(value):
+                self.assertTrue(pbc.check_body(GOOD.replace("Claude (Code / Web)", value), PLATFORMS, enforce_surfaces=True))
+        two = GOOD.replace("- **Platform:** Claude (Code / Web)", "Platform: human author\nPlatform: Claude (Code / Web)")
+        self.assertEqual(len(pbc.check_body(two, PLATFORMS, enforce_surfaces=True)), 1)
+        self.assertEqual(len(pbc.check_body("Platform: human author\n", PLATFORMS, enforce_surfaces=True)), 4)
+
+
 class RetiredLabelTests(unittest.TestCase):
     def test_codex_labels_rejected_with_required_form(self):
         for bad in ("Codex", "Codex (Multica)", "Codex (T3 Code)"):

@@ -52,6 +52,10 @@ HIDDEN = re.compile(r"<!--.*?-->|^[ \t]*(```|~~~).*?^[ \t]*\1[^\n]*$", re.DOTALL
 ROW = re.compile(r"^\|\s*([^|]+?)\s*\|", re.MULTILINE)
 
 
+# G01 5.1.5 asks for a platform only when an agent opens the pull request.
+HUMAN_AUTHOR = re.compile(r"human author\b", re.IGNORECASE)
+
+
 def canonical_platforms(agents_md: str) -> list[str]:
     """Names in the first column of the first table under `### Platforms`, longest first."""
     m = re.search(r"^### Platforms\s*\n(.*?)(?=^#{2,3} )", agents_md, re.MULTILINE | re.DOTALL)
@@ -90,7 +94,9 @@ def _escape_workflow_command(value: str) -> str:
 
 
 def _match_platform(value: str, ordered: list[str], *, strict_context: bool) -> str | None:
-    """Return the matched canonical platform name, or None if unmatched."""
+    """Return the matched canonical platform name or `human author`, or None if unmatched."""
+    if HUMAN_AUTHOR.match(value):
+        return "human author"
     for p in ordered:
         if value == p:
             return p

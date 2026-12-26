@@ -85,6 +85,7 @@ Needs Python 3.12 and installs nothing. It reads the platform table and the line
 python3 scripts/pr_body_check.py --body-file <file> --branch <branch>
 ```
 
+- **Platform:** a name from the platform table, or `human author` when no agent opened the pull request (`G01 §5.1.5`).
 - **In CI:** without `--body-file` it reads the pull request from the event file of GitHub. Pull requests by Automation pass, and each rule applies from its own start date.
 - **Exit codes:** `0` when the description conforms, `1` with one line for each problem, `2` when it cannot check, for example without a platform table.
 
