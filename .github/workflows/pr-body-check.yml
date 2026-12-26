@@ -1,0 +1,28 @@
+name: PR body check
+
+# Checks that a pull request description follows the Agent Response form (G01 §5.5.5, §5.5.8–§5.5.10)
+# and the branch name (G01 §5.5.2). The description is data: the script reads it from the event file
+# and never runs it. Pull requests by Automation are exempt. This check is not required on main.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-body-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Check the description and the branch name
+        run: python3 scripts/pr_body_check.py
