@@ -34,9 +34,12 @@ flowchart LR
 A scheduled workflow in `standards-design` calls the workflow here. It runs the comparison script of `standards-design` at a pinned commit, reads the public files of each active repository and returns a report. The caller decides what to do with it.
 
 ### File sizes
-A pull request in a calling repository starts the workflow here, which checks out this repository at the workflow's own commit and the caller with its full history. The checker compares the two ends of the pull request under the caller's policy and prints its findings. No repository calls it yet.
+A pull request in a calling repository starts the workflow here, which checks out this repository at the workflow's own commit and the caller with its full history. The checker compares the two ends of the pull request under the caller's policy and prints its findings. Array Framework, Standards Design and Pageworks call it and keep an identical copy of the checker.
 
-The checker is one file that needs only Python and Git. Other repositories will keep identical copies of it and their own policies, so a change here does not reach them until they copy it ([ADR 0002](docs/adr/0002-share-file-size-checker-as-identical-copies.md)).
+The checker is one file that needs only Python and Git. Other repositories keep identical copies of it and their own policies, so a change here does not reach them until they copy it ([ADR 0002](docs/adr/0002-share-file-size-checker-as-identical-copies.md)).
+
+### Pull request descriptions
+The checker is shared the same way ([ADR 0005](docs/adr/0005-share-the-pull-request-description-check.md)). Each repository runs its copy in a small workflow of its own, and the platforms and branch types come from that repository's `AGENTS.md`.
 
 ## Invariants
 

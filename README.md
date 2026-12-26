@@ -8,8 +8,9 @@ The home for anything that applies across all Irvantri Standards repositories. S
 | --- | --- | --- |
 | [`neutrality-verify.yml`](.github/workflows/neutrality-verify.yml) | Reusable workflow that scans a pull request for platform dependencies. The trust manifest in `standards-design` sets the mode | `standards-design`, `standards-array-framework`, `standards-pageworks`, this repository |
 | [`edition-watch.yml`](.github/workflows/edition-watch.yml) | Reusable workflow that reports repositories whose recorded edition of a standard is behind the approved one. It covers the active repositories listed in `standards-design` and returns a report to its caller | `standards-design` |
-| [`file-maintainability.yml`](.github/workflows/file-maintainability.yml) | Reusable workflow that runs the checker below on a pull request, with the caller's policy | None yet |
-| [`file_maintainability.py`](scripts/file_maintainability.py) | Checker that reports large files (`H01 §5.9`). Its findings are advice and never fail a run. Other repositories will keep an identical copy ([ADR 0002](docs/adr/0002-share-file-size-checker-as-identical-copies.md)) | None yet |
+| [`file-maintainability.yml`](.github/workflows/file-maintainability.yml) | Reusable workflow that runs the checker below on a pull request, with the caller's policy | `standards-design`, `standards-array-framework`, `standards-pageworks` |
+| [`file_maintainability.py`](scripts/file_maintainability.py) | Checker that reports large files (`H01 §5.9`). Its findings are advice and never fail a run. Other repositories keep an identical copy ([ADR 0002](docs/adr/0002-share-file-size-checker-as-identical-copies.md)) | `standards-design`, `standards-array-framework`, `standards-pageworks` |
+| [`pr_body_check.py`](scripts/pr_body_check.py) | Checker for the description and the branch name of a pull request (`G01 §5.5`). Other repositories will keep an identical copy ([ADR 0005](docs/adr/0005-share-the-pull-request-description-check.md)) | This repository |
 
 ## How it is used
 
@@ -75,6 +76,17 @@ python3 scripts/file_maintainability.py --base <commit> --head <commit> --repo <
 - **Defaults:** `--repo` is the checkout that contains the script, `--policy` is `file-maintainability.json` beside the script, and `--head` is `HEAD`. This repository has no policy of its own, so name one here.
 - **Output:** a JSON list of findings, with exit code `0` whatever their severity.
 - **Fails when:** the report cannot be made, for example without Git or with an unknown commit or a bad policy. The exit code is `2`, standard output is empty and standard error gives the cause. Never treat that as a clean report.
+
+### `pr_body_check.py`
+
+Needs Python 3.12 and installs nothing. It reads the platform table and the line `Branch types:` from the `AGENTS.md` one folder above the script, or from `--agents`.
+
+```sh
+python3 scripts/pr_body_check.py --body-file <file> --branch <branch>
+```
+
+- **In CI:** without `--body-file` it reads the pull request from the event file of GitHub. Pull requests by Automation pass, and each rule applies from its own start date.
+- **Exit codes:** `0` when the description conforms, `1` with one line for each problem, `2` when it cannot check, for example without a platform table.
 
 ## Upgrade or roll back
 
