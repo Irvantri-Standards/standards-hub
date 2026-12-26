@@ -11,6 +11,7 @@
 
 # Shared workflows that other repositories run, and repository automation
 /.github/     @haryirfantri
+/.neutrality/ @haryirfantri
 
 # The Verify Check, its tests, tools and settings
 /scripts/     @haryirfantri

@@ -49,6 +49,7 @@ Install the tools once, in a virtual environment: `python3 -m pip install --requ
 - **Required checks:** verify = `verify` (`ci.yml`), required on `main` · e2e = N/A
 - **Type check / lint:** lint = `ruff` · type check = `mypy`, both over `scripts/` and `tests/`, set in `pyproject.toml`
 - **Supported environment:** `ubuntu-24.04`, with Node 22 for the neutrality workflow and Python 3.12 for the recorded-edition workflow and the check command
+- **Neutrality profile (`G01 §5.12`):** `.neutrality/profile.json`. The job `shared-neutrality` in `ci.yml` runs the scan at a pinned commit of this repository, and the App check `standards-neutrality` reports it ([ADR 0004](docs/adr/0004-run-the-shared-neutrality-scan.md))
 - **Identity model:** `single-identity model` · **Credentials:** `existing sign-ins` · **Agents may merge:** `on authorization` ([ADR 0001](docs/adr/0001-adopt-standards-design.md)) · **Agent identities:** none
 - **Deploy, previews, rollback, live smoke, bundle budget:** N/A — nothing is deployed
 
@@ -65,6 +66,7 @@ A platform without a row adds one in its first pull request here and states whet
 - `CLAUDE.md`
 - `GEMINI.md`
 - `.github/`
+- `.neutrality/`
 - `docs/adr/`
 - `scripts/`
 - `tests/`
@@ -80,7 +82,7 @@ None beyond the actions pinned in the workflow files.
 | Field | Value |
 | --- | --- |
 | Standards and versions targeted | `G01 (v8.1.0)`, `G03 (v1.3.0)`, `H01 (v3.1.0)`, `H02 (v4.1.0)`. Adoption in progress; not verified as conforming |
-| Known gaps on 2026-12-26 | Work is tracked in [issue 26](https://github.com/Irvantri-Standards/standards-hub/issues/26). No neutrality scan (`H01 §5.10`); no inspection cadence (`G03 §5.2.2`–`§5.2.3`) |
+| Known gaps on 2026-12-26 | Work is tracked in [issue 26](https://github.com/Irvantri-Standards/standards-hub/issues/26). The App check `standards-neutrality` is not required on `main`; no inspection cadence (`G03 §5.2.2`–`§5.2.3`) |
 | Deployed-app clauses marked `N/A` | `G02` and every deployed-app clause of `G01`, `H01` and `H02` — nothing is deployed |
 | Inspection cadence | Not registered yet in [`08_Tools/product-inspections.json`](https://github.com/Irvantri-Standards/standards-design/blob/main/08_Tools/product-inspections.json) of Standards Design |
 | Active waivers | none |

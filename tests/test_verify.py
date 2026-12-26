@@ -1,5 +1,6 @@
 """Tests for scripts/verify.py: each rule must catch the defect it exists for."""
 
+import os
 import subprocess
 import sys
 import tempfile
@@ -271,6 +272,13 @@ class CommandLine(unittest.TestCase):
         result = self.run_copy(lambda root: subprocess.run(["git", "init", "-q", str(root)], check=True))
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertIn("AGENTS.md: missing", result.stdout)
+
+    def test_without_git_it_stops_and_reports_no_pass(self):
+        with tempfile.TemporaryDirectory(prefix="hub empty bin ") as empty:
+            result = subprocess.run([sys.executable, str(SCRIPT)], check=False, capture_output=True, text=True,
+                                    cwd=tempfile.gettempdir(), env={**os.environ, "PATH": empty})
+        self.assertEqual((result.returncode, result.stdout), (2, ""))
+        self.assertRegex(result.stderr, "could not run.*'git'")
 
     def test_failure_to_run_exits_2(self):
         result = self.run_copy(lambda root: None)
