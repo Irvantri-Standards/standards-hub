@@ -6,7 +6,7 @@ activity: Inspection
 subject_type: Repository
 subject_profile: repository
 date: "2026-12-26"
-status: Open
+status: Closed
 inspected_ref: "bf5c87da91400cd59a971bef17b3f838bed139f1"
 inspector: Claude (Code / Web)
 inspection_reviewer: Claude (Code / Web), by recorded self-re-review
@@ -19,9 +19,11 @@ draft_pilot: false
 
 # Standards Hub Repository Baseline — Inspection Report
 
+**Outcome on 2026-12-26:** all seven observations are settled. F01, F05, F06 and F07 are closed, and the Repository Owner accepted F02, F03 and F04 as recorded risks. Section 9 has the evidence. Everything else describes the state at the inspected commit.
+
 **Result:** the technical controls work, and nothing blocks use of this repository. Seven observations are open: one missing protection, three points of early history, two gaps in `AGENTS.md` and one missing document.
 
-**Independence:** the inspector wrote much of what is inspected here, in the same session. The Repository Owner has not ordered an independent review. No finding is closed in this report, and closing one that the inspector fixes needs the Repository Owner's confirmation (`G03 (v1.3.0) §5.7.5`).
+**Independence:** the inspector wrote much of what is inspected here, in the same session. The Repository Owner has not ordered an independent review. No finding was closed when this report was issued, and closing one that the inspector fixes needs the Repository Owner's confirmation (`G03 (v1.3.0) §5.7.5`).
 
 ## 1. Metadata
 
@@ -33,7 +35,7 @@ draft_pilot: false
 | **Subject Type** | `Repository` |
 | **Subjects** | `Irvantri-Standards/standards-hub`, `main` at [`bf5c87d`](https://github.com/Irvantri-Standards/standards-hub/tree/bf5c87da91400cd59a971bef17b3f838bed139f1) |
 | **Date** | `2026-12-26` |
-| **Status** | `Open` |
+| **Status** | `Closed` |
 | **Inspected commit / version** | `bf5c87da91400cd59a971bef17b3f838bed139f1` |
 | **Inspector** | Claude (Code / Web) |
 | **Inspection Reviewer** | Claude (Code / Web), by the self-re-review recorded in section 2 (`G03 (v1.3.0) §5.7.6`) |
@@ -115,11 +117,11 @@ The Conformance Dates are `2027-03-05` (`G01`, `H01`, `H02`) and `2027-03-07` (`
 | **Evidence Grade** | `Measured` |
 | **Assigned Owner** | Repository Owner |
 | **Due Date** | `2027-03-05` |
-| **Status** | `Open` |
+| **Status** | `Closed` |
 | **Inspection ID & Scope Reference** | `HUB-INSP-20261226-01` — Rulesets `30508853` and `30486934`, and `AGENTS.md` at `bf5c87d`. |
 | **Protected / Finalized Area** | `No` |
-| **Remediation PR** | `—` (tracked in [#36](https://github.com/Irvantri-Standards/standards-hub/issues/36)) |
-| **Closure Evidence** | `—` |
+| **Remediation PR** | [#38](https://github.com/Irvantri-Standards/standards-hub/pull/38) and ruleset [`30549094`](https://github.com/Irvantri-Standards/standards-hub/rules/30549094) |
+| **Closure Evidence** | [confirmed evidence](https://github.com/Irvantri-Standards/standards-hub/issues/36#issuecomment-8088846822) |
 | **Automation Gap** | No — a ruleset is a repository setting that the read-only `verify` job cannot read |
 
 **Observed behavior.** The App check `standards-neutrality` reports on pull requests, but no ruleset that targets `main` requires it, so a failed scan does not block a merge. The Project Profile names the check but not its App.
@@ -148,11 +150,11 @@ The Conformance Dates are `2027-03-05` (`G01`, `H01`, `H02`) and `2027-03-07` (`
 | **Evidence Grade** | `Measured` |
 | **Assigned Owner** | Repository Owner |
 | **Due Date** | `2027-03-05` |
-| **Status** | `Open` |
+| **Status** | `Accepted Risk` |
 | **Inspection ID & Scope Reference** | `HUB-INSP-20261226-01` — Comments on [#26](https://github.com/Irvantri-Standards/standards-hub/issues/26), 2026-12-25. |
 | **Protected / Finalized Area** | `No` |
-| **Remediation PR** | `—` (tracked in [#36](https://github.com/Irvantri-Standards/standards-hub/issues/36)) |
-| **Closure Evidence** | `—` |
+| **Remediation PR** | `—` (history cannot be changed) |
+| **Closure Evidence** | [Repository Owner's decision](https://github.com/Irvantri-Standards/standards-hub/issues/36#issuecomment-8088834183) |
 | **Automation Gap** | No — it needs a reading of what an approval covers |
 
 **Observed behavior.** The records for turning on secret scanning with push protection (A3) and for the Actions permission (A4) quote the same sentence of the Repository Owner. The clause allows one action for each authorization. Every change strengthened protection, was approved by the Repository Owner in advance and is recorded.
@@ -181,11 +183,11 @@ The Conformance Dates are `2027-03-05` (`G01`, `H01`, `H02`) and `2027-03-07` (`
 | **Evidence Grade** | `Measured` |
 | **Assigned Owner** | Repository Owner |
 | **Due Date** | `2027-03-05` |
-| **Status** | `Open` |
+| **Status** | `Accepted Risk` |
 | **Inspection ID & Scope Reference** | `HUB-INSP-20261226-01` — [#13](https://github.com/Irvantri-Standards/standards-hub/pull/13), [#22](https://github.com/Irvantri-Standards/standards-hub/pull/22) and ruleset `30508853`. |
 | **Protected / Finalized Area** | `No` |
-| **Remediation PR** | `—` (tracked in [#36](https://github.com/Irvantri-Standards/standards-hub/issues/36)) |
-| **Closure Evidence** | `—` |
+| **Remediation PR** | `—` (history cannot be changed) |
+| **Closure Evidence** | [Repository Owner's decision](https://github.com/Irvantri-Standards/standards-hub/issues/36#issuecomment-8088834183) |
 | **Automation Gap** | No — the ruleset now prevents a repeat, and past merges cannot be tested |
 
 **Observed behavior.** An agent may merge only while the `main` ruleset required by `H01` is active. Both merges came earlier; #13 also came two minutes before the adoption. Both have the Repository Owner's authorization. #22 discloses the exception and that no waiver was logged; #13 does not mention it.
@@ -214,11 +216,11 @@ The Conformance Dates are `2027-03-05` (`G01`, `H01`, `H02`) and `2027-03-07` (`
 | **Evidence Grade** | `Measured` |
 | **Assigned Owner** | Repository Owner |
 | **Due Date** | `2027-03-05` |
-| **Status** | `Open` |
+| **Status** | `Accepted Risk` |
 | **Inspection ID & Scope Reference** | `HUB-INSP-20261226-01` — `main` at `bf5c87d`. |
 | **Protected / Finalized Area** | `No` |
-| **Remediation PR** | `—` (tracked in [#36](https://github.com/Irvantri-Standards/standards-hub/issues/36)) |
-| **Closure Evidence** | `—` |
+| **Remediation PR** | `—` (history cannot be changed) |
+| **Closure Evidence** | [Repository Owner's decision](https://github.com/Irvantri-Standards/standards-hub/issues/36#issuecomment-8088834183) |
 | **Automation Gap** | No — the ruleset and the settings now allow squash merging only |
 
 **Observed behavior.** #14, the pull request that adopted the standards, was merged with a merge commit instead of a squash.
@@ -247,11 +249,11 @@ The Conformance Dates are `2027-03-05` (`G01`, `H01`, `H02`) and `2027-03-07` (`
 | **Evidence Grade** | `Measured` |
 | **Assigned Owner** | Claude (Code / Web) |
 | **Due Date** | `2027-03-05` |
-| **Status** | `Open` |
+| **Status** | `Closed` |
 | **Inspection ID & Scope Reference** | `HUB-INSP-20261226-01` — `AGENTS.md` at `bf5c87d`. |
 | **Protected / Finalized Area** | `No` |
-| **Remediation PR** | `—` (tracked in [#36](https://github.com/Irvantri-Standards/standards-hub/issues/36)) |
-| **Closure Evidence** | `—` |
+| **Remediation PR** | [#38](https://github.com/Irvantri-Standards/standards-hub/pull/38) |
+| **Closure Evidence** | [confirmed evidence](https://github.com/Irvantri-Standards/standards-hub/issues/36#issuecomment-8088846822) |
 | **Automation Gap** | Yes — check `session-rule`, workflow `ci.yml`, fails when `AGENTS.md` does not mention the full context window and `90%` |
 
 **Observed behavior.** The rule covers one issue for each session, compaction at a boundary, checking again afterwards, and Untrusted Input. It does not state the use of the full context window or the manual checkpoint at `90%`.
@@ -280,11 +282,11 @@ The Conformance Dates are `2027-03-05` (`G01`, `H01`, `H02`) and `2027-03-07` (`
 | **Evidence Grade** | `Measured` |
 | **Assigned Owner** | Claude (Code / Web) |
 | **Due Date** | `2027-03-05` |
-| **Status** | `Open` |
+| **Status** | `Closed` |
 | **Inspection ID & Scope Reference** | `HUB-INSP-20261226-01` — `AGENTS.md` at `bf5c87d` and [#28](https://github.com/Irvantri-Standards/standards-hub/pull/28). |
 | **Protected / Finalized Area** | `No` |
-| **Remediation PR** | `—` (tracked in [#36](https://github.com/Irvantri-Standards/standards-hub/issues/36)) |
-| **Closure Evidence** | `—` |
+| **Remediation PR** | [#38](https://github.com/Irvantri-Standards/standards-hub/pull/38) |
+| **Closure Evidence** | [confirmed evidence](https://github.com/Irvantri-Standards/standards-hub/issues/36#issuecomment-8088846822) |
 | **Automation Gap** | No — pull request text is not part of the checkout that `verify` reads |
 
 **Observed behavior.** ChatGPT (Work) changed the settings of this repository, and #28 names it as a contributing platform. The table lists only Antigravity and Claude (Code / Web).
@@ -303,7 +305,7 @@ The Conformance Dates are `2027-03-05` (`G01`, `H01`, `H02`) and `2027-03-07` (`
 
 | Finding ID | Affected Item | Defect Class | Evidence Grade | Assigned Owner | Due Date | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `HUB-INSP-20261226-F07` | Repository root | `General` | `Measured` | Claude (Code / Web) | `2027-03-05` | `Open` | There is no architecture document and no recorded reason for leaving it out (`G01 (v8.1.0) §5.8.11`, a recommendation) |
+| `HUB-INSP-20261226-F07` | Repository root | `General` | `Measured` | Claude (Code / Web) | `2027-03-05` | `Closed` | There was no architecture document and no recorded reason for leaving it out (`G01 (v8.1.0) §5.8.11`, a recommendation) |
 
 ## 6. Protected & Finalized Areas
 
@@ -327,21 +329,21 @@ All work is tracked in [#36](https://github.com/Irvantri-Standards/standards-hub
 
 | Finding ID | Machine-detectable | Proposed check ID | Target workflow | Pass/fail criterion | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `HUB-INSP-20261226-F05` | `Yes` | `session-rule` | `ci.yml` (`verify`) | Fails when `AGENTS.md` does not mention the full context window and `90%` | `Proposed` |
-| `HUB-INSP-20261226-F07` | `Yes` | `architecture-present` | `ci.yml` (`verify`) | Fails when the document is missing, once it exists | `Proposed` |
+| `HUB-INSP-20261226-F05` | `Yes` | `session-rule` | `ci.yml` (`verify`) | Fails when `AGENTS.md` does not mention the full context window and `90%` | `Implemented` in [#38](https://github.com/Irvantri-Standards/standards-hub/pull/38) |
+| `HUB-INSP-20261226-F07` | `Yes` | The link check of `verify`, which existed before | `ci.yml` (`verify`) | Fails when the README links to a missing `ARCHITECTURE.md` | `Implemented` with [#39](https://github.com/Irvantri-Standards/standards-hub/pull/39) |
 | `HUB-INSP-20261226-F01`, `F02`, `F03`, `F04`, `F06` | `No` — settings, approvals, history, labels and pull request texts are outside the checkout that `verify` reads | `—` | `N/A` | `—` | `—` |
 
 ## 9. Closure Log
 
 | Finding ID | Status | Closed on | Closure evidence | Confirmed by |
 | :--- | :--- | :--- | :--- | :--- |
-| `HUB-INSP-20261226-F01` | `Open` | `—` | `—` | `—` |
-| `HUB-INSP-20261226-F02` | `Open` | `—` | `—` | `—` |
-| `HUB-INSP-20261226-F03` | `Open` | `—` | `—` | `—` |
-| `HUB-INSP-20261226-F04` | `Open` | `—` | `—` | `—` |
-| `HUB-INSP-20261226-F05` | `Open` | `—` | `—` | `—` |
-| `HUB-INSP-20261226-F06` | `Open` | `—` | `—` | `—` |
-| `HUB-INSP-20261226-F07` | `Open` | `—` | `—` | `—` |
+| `HUB-INSP-20261226-F01` | `Closed` | `2026-12-26` | [confirmed evidence](https://github.com/Irvantri-Standards/standards-hub/issues/36#issuecomment-8088846822), [#38](https://github.com/Irvantri-Standards/standards-hub/pull/38) and ruleset [`30549094`](https://github.com/Irvantri-Standards/standards-hub/rules/30549094) | Repository Owner |
+| `HUB-INSP-20261226-F02` | `Accepted Risk` | `—` | [Repository Owner's decision](https://github.com/Irvantri-Standards/standards-hub/issues/36#issuecomment-8088834183) | Repository Owner |
+| `HUB-INSP-20261226-F03` | `Accepted Risk` | `—` | [Repository Owner's decision](https://github.com/Irvantri-Standards/standards-hub/issues/36#issuecomment-8088834183) | Repository Owner |
+| `HUB-INSP-20261226-F04` | `Accepted Risk` | `—` | [Repository Owner's decision](https://github.com/Irvantri-Standards/standards-hub/issues/36#issuecomment-8088834183) | Repository Owner |
+| `HUB-INSP-20261226-F05` | `Closed` | `2026-12-26` | [confirmed evidence](https://github.com/Irvantri-Standards/standards-hub/issues/36#issuecomment-8088846822), [#38](https://github.com/Irvantri-Standards/standards-hub/pull/38) | Repository Owner |
+| `HUB-INSP-20261226-F06` | `Closed` | `2026-12-26` | [confirmed evidence](https://github.com/Irvantri-Standards/standards-hub/issues/36#issuecomment-8088846822), [#38](https://github.com/Irvantri-Standards/standards-hub/pull/38) | Repository Owner |
+| `HUB-INSP-20261226-F07` | `Closed` | `2026-12-26` | [confirmed evidence](https://github.com/Irvantri-Standards/standards-hub/issues/36#issuecomment-8088846822), [#39](https://github.com/Irvantri-Standards/standards-hub/pull/39) | Repository Owner |
 
 ## 10. Review Date
 
