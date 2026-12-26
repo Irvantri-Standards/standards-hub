@@ -1,0 +1,56 @@
+name: File sizes
+
+# Reports large files in a pull request (H01 §5.9) with the shared checker, under
+# the contract in standards-design (section 5). Findings are advice and never fail
+# the job. A report that cannot be made does.
+
+on:
+  workflow_call:
+    inputs:
+      policy:
+        description: Path of the policy file in the calling repository
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      # Without a commit, the checkout below would silently use the latest main.
+      - name: Require the commit of this workflow
+        env:
+          HUB_SHA: ${{ job.workflow_sha }}
+        run: |
+          [[ "$HUB_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "comparison unavailable: the commit of this workflow is unknown" >&2; exit 2; }
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: Irvantri-Standards/standards-hub
+          ref: ${{ job.workflow_sha }}
+          path: hub
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: caller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Report file size findings
+        working-directory: caller
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          POLICY: ${{ inputs.policy }}
+        run: python3 ../hub/scripts/file_maintainability.py --base="$BASE_SHA" --head="$HEAD_SHA" --repo=. --policy="$POLICY"

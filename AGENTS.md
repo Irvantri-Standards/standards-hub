@@ -1,6 +1,6 @@
 # AGENTS.md — `standards-hub` Operating Rules
 
-The home for anything that applies across all Irvantri Standards repositories, at present two reusable GitHub Actions workflows and a file-size checker. Something used by only one repository belongs in that repository.
+The home for anything that applies across all Irvantri Standards repositories, at present three reusable GitHub Actions workflows and a file-size checker. Something used by only one repository belongs in that repository.
 
 These rules bind every AI platform and human contributor. They follow [Standards Design](https://github.com/Irvantri-Standards/standards-design) `G01`, `G03`, `H01` and `H02` at the editions in §5; those standards prevail over this file. Keep this file within 150 lines and 24,000 characters.
 
@@ -48,7 +48,7 @@ Install the tools once, in a virtual environment: `python3 -m pip install --requ
 - **Commands:** check = `python3 -m ruff check && python3 -m mypy && python3 scripts/verify.py && python3 -m unittest discover -s tests` · e2e, dev, smoke = N/A
 - **Required checks:** verify = `verify` (`ci.yml`) and the App check `standards-neutrality`, both required on `main` · e2e = N/A
 - **Type check / lint:** lint = `ruff` · type check = `mypy`, both over `scripts/` and `tests/`, set in `pyproject.toml`
-- **Supported environment:** `ubuntu-24.04`, with Node 22 for the neutrality workflow and Python 3.12 for the recorded-edition workflow and the check command
+- **Supported environment:** `ubuntu-24.04`, with Node 22 for the neutrality workflow and Python 3.12 for the recorded-edition and file-size workflows and the check command
 - **Neutrality profile (`G01 §5.12`):** `.neutrality/profile.json`. The job `shared-neutrality` in `ci.yml` runs the scan at a pinned commit of this repository, and the App check `standards-neutrality` (App ID `6388447`, `H01 §5.10.7`) reports it ([ADR 0004](docs/adr/0004-run-the-shared-neutrality-scan.md)). The active ruleset `Neutrality` (`30549094`) requires that check on `main`; only the Repository Owner disables it
 - **Identity model:** `single-identity model` · **Credentials:** `existing sign-ins` · **Agents may merge:** `on authorization` ([ADR 0001](docs/adr/0001-adopt-standards-design.md)) · **Agent identities:** none
 - **Deploy, previews, rollback, live smoke, bundle budget:** N/A — nothing is deployed
