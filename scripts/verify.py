@@ -276,6 +276,13 @@ def check_agents(source):
     return problems
 
 
+def check_session_rule(source):
+    """The session rule states the full context window and the 90% checkpoint (G01 §5.10.6)."""
+    rule = re.search(r"^- \*\*Sessions\b[^\n]*", without_code(source), re.MULTILINE)
+    return [f"AGENTS.md: the session rule does not mention {point}"
+            for point in ("full context window", "`90%`") if not rule or point not in rule[0]]
+
+
 def check_owners(agents, owners):
     section = re.search(r"^### R2 paths[^\n]*\n(.*?)(?=^#|\Z)", agents, re.MULTILINE | re.DOTALL)
     listed = set(re.findall(r"^- `([^`]+)`", section[1], re.MULTILINE)) if section else set()
@@ -429,6 +436,7 @@ def verify(root, tracked):
     if problems:
         return problems
     problems += check_agents(read("AGENTS.md"))
+    problems += check_session_rule(read("AGENTS.md"))
     problems += check_owners(read("AGENTS.md"), read(".github/CODEOWNERS"))
     problems += check_sections(read("AGENTS.md"))
     problems += check_adr_index(read(ADR_INDEX), tracked)
