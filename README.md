@@ -10,7 +10,7 @@ The home for anything that applies across all Irvantri Standards repositories. S
 | [`edition-watch.yml`](.github/workflows/edition-watch.yml) | Reusable workflow that reports repositories whose recorded edition of a standard is behind the approved one. It covers the active repositories listed in `standards-design` and returns a report to its caller | `standards-design` |
 | [`file-maintainability.yml`](.github/workflows/file-maintainability.yml) | Reusable workflow that runs the checker below on a pull request, with the caller's policy | `standards-design`, `standards-array-framework`, `standards-pageworks` |
 | [`file_maintainability.py`](scripts/file_maintainability.py) | Checker that reports large files (`H01 §5.9`). Its findings are advice and never fail a run. Other repositories keep an identical copy ([ADR 0002](docs/adr/0002-share-file-size-checker-as-identical-copies.md)) | `standards-design`, `standards-array-framework`, `standards-pageworks` |
-| [`pr_body_check.py`](scripts/pr_body_check.py) | Checker for the description and the branch name of a pull request (`G01 §5.5`). Other repositories will keep an identical copy ([ADR 0005](docs/adr/0005-share-the-pull-request-description-check.md)) | This repository |
+| [`pr_body_check.py`](scripts/pr_body_check.py) | Checker for the description and the branch name of a pull request (`G01 §5.5`). Other repositories keep an identical copy ([ADR 0005](docs/adr/0005-share-the-pull-request-description-check.md)) | This repository, `standards-design`, `standards-array-framework`, `standards-pageworks` |
 
 ## How it is used
 
