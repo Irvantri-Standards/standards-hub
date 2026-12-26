@@ -1,6 +1,5 @@
 """Tests for scripts/verify.py: each rule must catch the defect it exists for."""
 
-import importlib.util
 import subprocess
 import sys
 import tempfile
@@ -9,9 +8,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "verify.py"
-spec = importlib.util.spec_from_file_location("verify", SCRIPT)
-verify = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(verify)
+sys.path.insert(0, str(SCRIPT.parent))
+
+import verify
 
 SHA = "a" * 40
 CI = (ROOT / verify.VERIFY).read_text(encoding="utf-8")
@@ -54,6 +53,12 @@ class Workflows(unittest.TestCase):
         for source in (SHARED, CALLER):
             self.assertEqual(self.problems(source), "")
         self.assertEqual(self.problems(CI, verify.VERIFY), "")
+
+    def test_a_list_may_start_at_the_indent_of_its_key(self):
+        for indent in ("", "  "):
+            with self.subTest(indent):
+                source = f"on:\n{indent}- push\n{indent}- pull_request\njobs: x\n"
+                self.assertEqual(verify.read_yaml(source), {"on": ["push", "pull_request"], "jobs": "x"})
 
     def test_defects_in_any_workflow(self):
         top = "permissions:\n  contents: read\n"
@@ -101,6 +106,10 @@ class Workflows(unittest.TestCase):
              "        continue-on-error: true\n        run: python3 scripts/verify.py\n", "must not skip"),
             ("run: python3 scripts/verify.py\n", "run: python3 scripts/verify.py || true\n",
              "must run python3 scripts/verify.py"),
+            ("run: python3 -m ruff check\n", "run: python3 -m ruff check --exit-zero\n", "must run python3 -m ruff"),
+            ("run: python3 -m mypy\n", "run: echo types\n", "must run python3 -m mypy"),
+            ("--require-hashes -r scripts/requirements.txt", "-r scripts/requirements.txt", "only from the lockfiles"),
+            ("--require-hashes -r scripts/requirements-pip.txt", "pip==26.3.1", "must run python3 -m pip install"),
             ("run: python3 -m unittest discover -s tests\n", "run: echo tests\n", "must run python3 -m unittest"),
         ]
         for old, new, expected in cases:
@@ -134,6 +143,28 @@ class Rules(unittest.TestCase):
                 self.assertIn(expected, "\n".join(verify.check_owners(agents, owners)))
 
 
+class Tools(unittest.TestCase):
+    PIN = "ruff==1.2.3 \\\n    --hash=sha256:" + "a" * 64
+
+    def test_requirements_need_an_exact_version_and_a_hash(self):
+        good = [self.PIN + "\n", f"# note\n{self.PIN} \\\n    --hash=sha256:{'b' * 64}\n\n# note\n{self.PIN}\n"]
+        bad = ["", "# only a note\n", "ruff==1.2.3\n", "ruff\n", self.PIN.replace("==", ">="), self.PIN.replace("1.2.3", "1.*"),
+               self.PIN + "\nmypy==1.0\n", self.PIN[:-1], "--index-url https://example.com\n" + self.PIN]
+        for text in good:
+            with self.subTest(text):
+                self.assertEqual(verify.check_lockfile("x.txt", text), [])
+        for text in bad:
+            with self.subTest(text):
+                self.assertEqual(len(verify.check_lockfile("x.txt", text)), 1)
+
+    def test_the_tool_settings_are_an_r2_path(self):
+        self.assertIn("pyproject.toml", verify.REQUIRED_R2)
+
+    def test_lockfiles_of_other_package_managers(self):
+        self.assertEqual(verify.check_other_lockfiles({"scripts/requirements.txt", "a.lock"}), [])
+        self.assertEqual(len(verify.check_other_lockfiles({"uv.lock", "scripts/poetry.lock"})), 2)
+
+
 class Links(unittest.TestCase):
     def problems(self, text):
         with tempfile.TemporaryDirectory(prefix="hub links ") as folder:
@@ -157,7 +188,8 @@ class Links(unittest.TestCase):
 
 
 class DocChecks(unittest.TestCase):
-    TRACKED = {"AGENTS.md", ".github/workflows/ci.yml", "docs/adr/README.md", "docs/adr/0001-a.md", "tests/test_a.py"}
+    TRACKED = frozenset({"AGENTS.md", ".github/workflows/ci.yml", "docs/adr/README.md", "docs/adr/0001-a.md",
+                         "tests/test_a.py"})
 
     def test_quoted_paths(self):
         good = ["`AGENTS.md`", "`@AGENTS.md`", "`ci.yml`", "`docs/adr/`", "`docs/adr`", "`tests/test_*.py`", "`./AGENTS.md`",
@@ -206,7 +238,9 @@ class DocChecks(unittest.TestCase):
                  ("GEMINI.md", "\nNever push.\n", "GEMINI.md: must only import"),
                  ("CLAUDE.md", "\n`none.md`\n", "quoted path none.md"),
                  ("docs/adr/9999-new.md", "# New\n", "9999-new.md is not listed"),
-                 (".agents/skills/a/SKILL.md", "# A\n", "differs from its source")]
+                 (".agents/skills/a/SKILL.md", "# A\n", "differs from its source"),
+                 ("scripts/requirements.txt", "black\n", "black needs an exact version"),
+                 ("uv.lock", "", "another package manager")]
         for path, text, expected in cases:
             with self.subTest(expected), tempfile.TemporaryDirectory(prefix="hub docs ") as folder:
                 root = Path(folder)
